@@ -1,8 +1,7 @@
 [
-  { "q": "How is a match score worked out?", "a": "Each role lists the skills it asks for, and each skill has a weight from 1 to 3. Your score is the share of that weight your résumé covers, out of 100. A role counts as a fit from 70 up." },
-  { "q": "Where does my résumé go?", "a": "Nowhere. It is read inside your browser and never uploaded to a server. Only the file name, the date and the list of skills found are kept, in this browser." },
-  { "q": "Which files can I use?", "a": "PDF, Word (.docx) and plain text. If your PDF is a scan, there is no text to read in it, so paste the text instead." },
-  { "q": "A skill is missing from my list. What now?", "a": "Open the Résumé page and add it. You can remove skills there too, and every score updates straight away." },
-  { "q": "Are these real companies?", "a": "No. All sample companies are fictional, and so are their roles and pay." },
-  { "q": "Do I need an account?", "a": "No. Your skills, your tracker and the firms you watch are saved in this browser, so they will not follow you to another device." }
+  { "q": "Does Fairlead apply or message people for me?", "a": "No. It finds the match and prepares you for it. Every application, reply and message is yours to send." },
+  { "q": "Where do matches come from?", "a": "From public posts on X: startups launching or raising money, open jobs, contracts, gigs, and founders whose posts suggest they may hire soon. The matches on this page are samples." },
+  { "q": "How is a match score worked out?", "a": "Each match lists the skills it asks for, and each skill has a weight from 1 to 3. Your score is the share of that weight your skills cover, out of 100. A match counts as a fit from 70 up." },
+  { "q": "Where does my résumé go?", "a": "Nowhere. It is read inside your browser and never uploaded. Only the file name, the date and the list of skills found are kept, in this browser." },
+  { "q": "How does Fairlead make money?", "a": "From referral links in the AI training section, which are marked when they are used. They never affect your matches." }
 ]

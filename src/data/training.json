@@ -1,0 +1,5 @@
+[
+  { "id": "mercor", "name": "Mercor", "text": "Review and rate AI answers in your field", "url": "https://www.mercor.com/experts/", "facts": { "Fields": "Finance, law, health, code", "Work": "Remote", "Pay": "Set per contract" } },
+  { "id": "alignerr", "name": "Alignerr", "text": "Expert feedback on AI models, by Labelbox", "url": "https://www.alignerr.com/", "facts": { "Fields": "By subject expertise", "Work": "Remote, your own hours", "Pay": "Hourly" } },
+  { "id": "outlier", "name": "Outlier", "text": "Write prompts, rank and improve AI answers", "url": "https://outlier.ai/", "facts": { "Fields": "Vary by project", "Work": "Per project", "Pay": "Hourly or per task" } }
+]

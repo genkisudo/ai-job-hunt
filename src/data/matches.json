@@ -1,0 +1,82 @@
+[
+  {
+    "id": "halden-pay-product-designer", "kind": "Open job", "title": "Product Designer", "firm": "Halden Pay", "about": "Payments, remote", "pay": "Up to $150,000",
+    "skills": { "Product design": 3, "Figma": 2, "Design systems": 2, "User research": 2, "Prototyping": 1, "Payments": 1 },
+    "signal": "The head of design posted the opening and asked for people who have owned a flow from research to release.",
+    "research": "Halden Pay builds checkout for small online shops. It is redesigning its merchant dashboard, and recent posts from the team are about refunds and disputes.",
+    "people": [["Head of design", "Posted the role and answers questions under it"], ["Product manager, checkout", "Shares what merchants struggle with"]],
+    "project": "Redesign one refund flow for a shop owner on a phone. Three screens and a short note on what you would test first.",
+    "profile": "Put payments or checkout work in the first line of your bio, and pin a post that shows one flow before and after.",
+    "network": "Reply to the refunds thread with one specific observation before you mention the role."
+  },
+  {
+    "id": "quillmark-design-system-audit", "kind": "Gig", "title": "Design system audit", "firm": "Quillmark", "about": "Software, New York", "pay": "$6,000 fixed",
+    "skills": { "Design systems": 3, "Figma": 2, "Accessibility": 2, "Copywriting": 1 },
+    "signal": "A design lead asked for a two-week outside review of a component library that has grown messy.",
+    "research": "Quillmark makes a document editor for legal teams. It shipped tables and comments this quarter, and the two look like they come from different products.",
+    "people": [["Design lead", "Asked for the review and will pick the person"], ["Frontend engineer", "Maintains the component library"]],
+    "project": "Audit five public screens. List every button style you find and propose the smallest set that covers them.",
+    "profile": "Name design systems in your bio, not just design. Pin the audit once it is done.",
+    "network": "Post the audit as a thread and tag nobody. Then reply to the design lead with the link."
+  },
+  {
+    "id": "orrin-health-senior-ux-designer", "kind": "Open job", "title": "Senior UX Designer", "firm": "Orrin Health", "about": "Health care, Chicago", "pay": "Up to $135,000",
+    "skills": { "UX design": 3, "User research": 3, "Figma": 2, "Prototyping": 2, "Accessibility": 2, "Design systems": 1, "Health care": 2, "Service design": 1 },
+    "signal": "The company account posted the opening, and two people on the team shared it with their own notes.",
+    "research": "Orrin Health runs an app for booking and preparing clinic visits. Its posts mention older patients often, so plain language and large targets matter here.",
+    "people": [["Research lead", "Wrote about testing with patients over 65"], ["Product manager, patient app", "Owns the booking flow"]],
+    "project": "Test a clinic booking page with one older relative. Write up three problems and sketch a fix for the worst.",
+    "profile": "Pin health care work if you have it. If not, lead with accessibility and research, which carry over.",
+    "network": "Ask the research lead how they recruit patients for tests. It is a real question and starts a real exchange."
+  },
+  {
+    "id": "castellan-first-designer", "kind": "Startup", "title": "Startup without a designer", "firm": "Castellan", "about": "Property insurance, Boston", "pay": "Not listed",
+    "skills": { "Product design": 3, "UX design": 2, "User research": 2, "Insurance": 2 },
+    "signal": "The team announced a seed round and a launch date. Nobody on the team page works in design.",
+    "research": "Castellan sells insurance to small landlords. The claim form on its site takes 14 steps, and the founders post about cutting that down.",
+    "people": [["Founder and CEO", "Announced the round and posts weekly updates"], ["Founding engineer", "Builds the claim form and asks for feedback on it"]],
+    "project": "Cut the claim form from 14 steps to 6. Show the new order and explain each step you removed.",
+    "profile": "Say that you work with early teams. Founders check that before they check your portfolio.",
+    "network": "Answer the founding engineer's feedback request first. The founder reads that thread."
+  },
+  {
+    "id": "halden-pay-frontend-contract", "kind": "Contract", "title": "Frontend engineer, 3 months", "firm": "Halden Pay", "about": "Payments, remote", "pay": "$95 an hour",
+    "skills": { "React": 3, "TypeScript": 3, "HTML and CSS": 2, "Accessibility": 1 },
+    "signal": "An engineering manager asked for contractors to help ship the new merchant dashboard.",
+    "research": "Halden Pay is moving its dashboard to a new React codebase. Posts from the team mention slow tables and keyboard support as open problems.",
+    "people": [["Engineering manager", "Hires the contractors"], ["Senior frontend engineer", "Posts about the move and its problems"]],
+    "project": "Build a payments table with 10,000 rows that scrolls smoothly and works with a keyboard. Publish the code.",
+    "profile": "Pin a short video of the table. State your start date and weekly hours in your bio.",
+    "network": "Reply to the slow tables post with your approach and one number that you measured."
+  },
+  {
+    "id": "orrin-health-intake-model", "kind": "Contract", "title": "Machine learning engineer, intake model", "firm": "Orrin Health", "about": "Health care, Chicago", "pay": "$110 an hour",
+    "skills": { "Python": 3, "Machine learning": 3, "Health care": 1 },
+    "signal": "The data lead asked for a contractor who can sort incoming patient messages by urgency.",
+    "research": "Orrin Health gets patient messages in the app and sorts them by hand. The data lead has written about missed urgent messages, so recall matters more than overall accuracy.",
+    "people": [["Data lead", "Wrote the post and sets the scope"], ["Clinical operations manager", "Decides what counts as urgent"]],
+    "project": "Train a small classifier on a public set of support messages. Report how many urgent ones it misses.",
+    "profile": "Show one finished model with its error rate. Leave the list of frameworks out of your bio.",
+    "network": "Ask the data lead what a missed message costs them. The answer shapes the whole project."
+  },
+  {
+    "id": "tessaly-first-data-hire", "kind": "May hire soon", "title": "Founder looking into a first data hire", "firm": "Tessaly", "about": "Logistics, Austin", "pay": "Not listed",
+    "skills": { "SQL": 3, "Analytics": 2, "Python": 2, "Logistics": 1 },
+    "signal": "The founder asked other founders when they hired their first data person. There is no opening yet.",
+    "research": "Tessaly plans routes for regional carriers. The founder posts weekly numbers from a spreadsheet and says it takes a full day to put together.",
+    "people": [["Founder", "Asked the question and replies to most answers"], ["Head of operations", "Uses the weekly numbers"]],
+    "project": "Rebuild the weekly report from made-up data with one SQL query and one chart. Write down how long it takes to run.",
+    "profile": "Describe yourself by the result: reports that build themselves, not a list of tools.",
+    "network": "Answer the question from experience. Offer to share the report template, and leave the job out of it."
+  },
+  {
+    "id": "quillmark-launch-page-copy", "kind": "Gig", "title": "Launch page copy", "firm": "Quillmark", "about": "Software, New York", "pay": "$2,500 fixed",
+    "skills": { "Copywriting": 3, "Marketing": 2, "SEO": 1 },
+    "signal": "The marketing lead asked for a writer who can finish one launch page in a week.",
+    "research": "Quillmark is about to launch comments for legal teams. Its current pages list features, and buyers in the replies keep asking how it handles versions.",
+    "people": [["Marketing lead", "Owns the launch and the budget"], ["Customer success manager", "Knows the questions buyers ask"]],
+    "project": "Rewrite the top of their current page to answer the versions question. One headline, two sentences and one button.",
+    "profile": "Pin one rewrite, before and after. It says more than a list of clients.",
+    "network": "Send the rewrite as a reply when the launch is announced, with one line on why."
+  }
+]

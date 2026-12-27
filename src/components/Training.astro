@@ -1,0 +1,19 @@
+---
+import platforms from '../data/training.json';
+import { referrals } from '../config.js';
+const paid = platforms.some((p) => referrals[p.id]);
+---
+<div class="cards">
+  {platforms.map((p) => (
+    <article class="card">
+      <div class="firm-id"><span class="mark" aria-hidden="true">{p.name[0]}</span><div><h3 class="h2">{p.name}</h3></div></div>
+      <p class="small">{p.text}</p>
+      <dl class="facts">{Object.entries(p.facts).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <div class="card-act">
+        <a class="btn btn-2 btn-48" href={referrals[p.id] || p.url} target="_blank" rel={referrals[p.id] ? 'sponsored noopener' : 'noopener'}>See open work<span class="sr"> at {p.name}</span></a>
+        {referrals[p.id] && <p class="small gray ref">Referral link</p>}
+      </div>
+    </article>
+  ))}
+</div>
+<p class="under">{paid ? 'Fairlead may earn a fee when you join through a referral link. ' : ''}Projects and pay change often, so check the terms on each site.</p>
