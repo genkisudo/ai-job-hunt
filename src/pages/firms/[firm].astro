@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import FirmCard from '../../components/FirmCard.astro';
+import RoleRow from '../../components/RoleRow.astro';
+import Source from '../../components/Source.astro';
+import { firms, sampleSkills } from '../../lib/site.js';
+import { firmFacts, score } from '../../lib/match.js';
+
+export const getStaticPaths = () => firms.map((firm) => ({ params: { firm: firm.slug }, props: { firm } }));
+const { firm } = Astro.props;
+const f = firmFacts(firm, sampleSkills);
+const roles = [...firm.roles].sort((a, b) => score(b, sampleSkills) - score(a, sampleSkills));
+const others = firms.filter((x) => x !== firm).sort((a, b) => firmFacts(b, sampleSkills).score - firmFacts(a, sampleSkills).score).slice(0, 3);
+---
+<Base title={`${firm.name}: roles, pay and your match | Fairlead`} desc={`${firm.roles.length} open roles at ${firm.name} (${firm.sector}, ${firm.place}), each with a match score and top of range.`}>
+<div class="wrap">
+  <header class:list={['page-head', 'firm-top', { 'no-fit': !f.fits }]} data-firm={firm.slug}>
+    <div>
+      <div class="firm-id"><span class="mark" aria-hidden="true">{firm.name[0]}</span><div><h1 class="h1-page">{firm.name}</h1><p>{firm.sector}, {firm.place}</p></div></div>
+      <button class="btn btn-2" type="button" data-watch aria-pressed="false">Watch this firm</button>
+    </div>
+    <dl class="facts">
+      <div><dt>Best match</dt><dd data-best>{f.best}</dd></div>
+      <div><dt>Roles that fit</dt><dd data-fit>{f.roles}</dd></div>
+      <div><dt>Top of range</dt><dd data-top>{f.top}</dd></div>
+    </dl>
+  </header>
+  <Section id="roles" title="Roles" text="Open a role to see which of its skills are covered.">
+    <ul class="roles">{roles.map((role, i) => <RoleRow firm={firm} role={role} open={i === 0} />)}</ul>
+    <div class="under"><Source /><span>All sample companies are fictional.</span></div>
+  </Section>
+  <Section title="Other firms"><div class="cards">{others.map((x) => <FirmCard firm={x} />)}</div></Section>
+</div>
+</Base>

@@ -1,0 +1,67 @@
+# Tests and builds the site on every change.
+# Publishes main to GitHub Pages once Settings → Pages → Source is set to "GitHub Actions".
+name: Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.pages.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Check where Pages publishes from
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq 'select(.build_type == "workflow") | .html_url' 2>/dev/null) || url=""
+          if [ -n "$url" ]; then
+            echo "SITE_URL=$(node -p 'new URL(process.argv[1]).origin' "$url")" >> "$GITHUB_ENV"
+            echo "BASE_PATH=$(node -p 'new URL(process.argv[1]).pathname' "$url")" >> "$GITHUB_ENV"
+            if [ "$GITHUB_REF" = refs/heads/main ]; then echo "publish=yes" >> "$GITHUB_OUTPUT"; fi
+          else
+            echo "::notice::Built, not published: Settings → Pages → Source is not GitHub Actions"
+          fi
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.pages.outputs.publish == 'yes'
+        with:
+          path: dist
+
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deploy

@@ -1,0 +1,7 @@
+---
+const { title, text, id } = Astro.props;
+---
+<section class="sec" id={id}>
+  <div class="sec-side"><h2 class="h2">{title}</h2>{text && <p>{text}</p>}<slot name="side" /></div>
+  <div class="sec-main"><slot /></div>
+</section>

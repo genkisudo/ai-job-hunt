@@ -1,0 +1,8 @@
+[
+  { "q": "How is a match score worked out?", "a": "Each role lists the skills it asks for, and each skill has a weight from 1 to 3. Your score is the share of that weight your résumé covers, out of 100. A role counts as a fit from 70 up." },
+  { "q": "Where does my résumé go?", "a": "Nowhere. It is read inside your browser and never uploaded to a server. Only the file name, the date and the list of skills found are kept, in this browser." },
+  { "q": "Which files can I use?", "a": "PDF, Word (.docx) and plain text. If your PDF is a scan, there is no text to read in it, so paste the text instead." },
+  { "q": "A skill is missing from my list. What now?", "a": "Open the Résumé page and add it. You can remove skills there too, and every score updates straight away." },
+  { "q": "Are these real companies?", "a": "No. All sample companies are fictional, and so are their roles and pay." },
+  { "q": "Do I need an account?", "a": "No. Your skills, your tracker and the firms you watch are saved in this browser, so they will not follow you to another device." }
+]

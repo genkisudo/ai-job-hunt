@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import FirmCard from '../components/FirmCard.astro';
+import ListTools from '../components/ListTools.astro';
+import Empty from '../components/Empty.astro';
+import Source from '../components/Source.astro';
+import TrackerTable from '../components/TrackerTable.astro';
+import Chevron from '../components/Chevron.astro';
+import faq from '../data/faq.json';
+import { firms, firmUrl, sampleSkills, to } from '../lib/site.js';
+import { firmFacts, money, score } from '../lib/match.js';
+
+const ranked = [...firms].sort((a, b) => firmFacts(b, sampleSkills).score - firmFacts(a, sampleSkills).score);
+const [firm] = ranked;
+const role = [...firm.roles].sort((a, b) => score(b, sampleSkills) - score(a, sampleSkills))[0];
+const names = Object.keys(role.skills);
+const got = names.filter((n) => sampleSkills.includes(n));
+const miss = names.filter((n) => !got.includes(n));
+const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base title="Fairlead: see how well you fit before you apply" desc="Upload your résumé, see how well you fit each firm and role, what it pays, and keep track of every application." ld={ld}>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1 class="h1">See how well you fit before you apply</h1>
+      <p class="lead">Upload your résumé to get a match score for every role, with what it pays and which skills you're missing.</p>
+      <div class="btns">
+        <a class="btn btn-1" href={to('/resume/')}>Upload your résumé</a>
+        <a class="btn btn-text" href={`${firmUrl(firm)}#roles`}>See a match</a>
+      </div>
+    </div>
+    <div class="stage">
+      <svg class="ropes" viewBox="0 0 560 580" preserveAspectRatio="xMidYMin slice" fill="none" stroke="#1B4DE4" stroke-width="44" stroke-linecap="round" aria-hidden="true">
+        <path pathLength="1" d="M620 60C330 60 80 220 80 640"></path>
+        <path pathLength="1" d="M620 172C390 172 196 300 196 640"></path>
+        <path pathLength="1" d="M620 284C450 284 312 380 312 640"></path>
+      </svg>
+      <div class="match">
+        <div class="firm-id"><span class="mark" aria-hidden="true">{firm.name[0]}</span><div><h2 class="h2">{role.title}</h2><p>{firm.name}, {firm.place}</p></div></div>
+        <p class="match-score num">{score(role, sampleSkills)} <small>/ 100</small></p>
+        <dl class="facts">
+          <div><dt>Skills covered</dt><dd>{got.length} of {names.length}</dd></div>
+          <div><dt>Missing</dt><dd>{miss.join(', ')}</dd></div>
+          <div><dt>Top of range</dt><dd>{money(role.top)}</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <Section id="firms" title="Firms" text="One employer at a glance: how well you fit, how many roles, what it pays.">
+    <a class="btn btn-text" slot="side" href={to('/matching/')}>View roles</a>
+    <div data-list>
+      <ListTools what="firms" total={firms.length} chips={[['fits', 'Roles that fit'], ['remote', 'Remote'], ['pay', 'Pay listed'], ['watching', 'Watching']]}><Source /></ListTools>
+      <div class="cards" data-items>{ranked.map((f) => <FirmCard firm={f} />)}</div>
+      <Empty what="firms" />
+      <p class="under">All sample companies are fictional.</p>
+    </div>
+  </Section>
+
+  <Section id="tracker" title="Tracker" text="What you sent, where it stands and what comes next.">
+    <a class="btn btn-text" slot="side" href={to('/tracker/')}>Open the tracker</a>
+    <TrackerTable />
+    <p class="under" data-sample-note>Sample applications. Your own replace them.</p>
+  </Section>
+
+  <Section id="faq" title="Questions" text="How the scores work and what happens to your résumé.">
+    <div class="qa">
+      {faq.map(({ q, a }) => <details><summary>{q}<Chevron /></summary><p>{a}</p></details>)}
+    </div>
+  </Section>
+</div>
+</Base>

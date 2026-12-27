@@ -1,0 +1,50 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { to } from '../lib/site.js';
+const { title, desc, ld, noindex = false } = Astro.props;
+const here = Astro.url.pathname.replace(/\/?$/, '/');
+const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
+const nav = [['Matching', '/matching/'], ['Résumé', '/resume/'], ['Tracker', '/tracker/'], ['Privacy', '/privacy/']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- connect-src 'self' keeps the promise on /privacy: a page cannot send a résumé to another server -->
+  <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${import.meta.env.DEV ? " 'unsafe-inline'" : ''}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'${import.meta.env.DEV ? ' ws:' : ''}; base-uri 'self'; form-action 'self'`} />
+  <title>{title}</title>
+  <meta name="description" content={desc} />
+  {noindex && <meta name="robots" content="noindex" />}
+  {url && !noindex && <link rel="canonical" href={url} />}
+  {url && <meta property="og:url" content={url} />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Fairlead" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={desc} />
+  <meta name="theme-color" content="#FFFFFF" />
+  <link rel="icon" href={to('/favicon.svg')} type="image/svg+xml" />
+  {ld && <script type="application/ld+json" is:inline set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />}
+</head>
+<body id="top">
+<header class="head">
+  <div class="wrap nav">
+    <a class="logo" href={to('/')}><Logo /><span>Fairlead</span></a>
+    <nav aria-label="Main">
+      {nav.map(([t, p]) => <a href={to(p)} aria-current={here === to(p) ? 'page' : undefined}>{t}</a>)}
+    </nav>
+    <a class="btn btn-2 login" href={to('/login/')}>Log in</a>
+  </div>
+</header>
+<main>
+<slot />
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>© 2026 Fairlead</span>
+    <div><a href={to('/privacy/')}>Privacy</a><a href="#top">Back to top</a></div>
+  </div>
+</footer>
+</body>
+</html>
