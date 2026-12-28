@@ -5,7 +5,7 @@ import { to } from '../lib/site.js';
 import { emailFormUrl } from '../config.js';
 const { title, desc, ld, noindex = false } = Astro.props;
 const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
-const nav = [['Your skills', '/#skills'], ['Matches', '/#matches'], ['AI training', '/#training'], ['Questions', '/#questions']];
+const nav = [['Open roles', '/#roles'], ['Founders', '/#founders'], ['AI training', '/#training'], ['Questions', '/#questions']];
 const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filter(Boolean).join(' ');
 ---
 <!doctype html>
@@ -13,8 +13,7 @@ const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filt
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- connect-src 'self' keeps the promise on /privacy: a page cannot send a résumé to another server -->
-  <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${import.meta.env.DEV ? " 'unsafe-inline'" : ''}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'${import.meta.env.DEV ? ' ws:' : ''}; base-uri 'self'; form-action ${formAction}`} />
+  <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${import.meta.env.DEV ? " 'unsafe-inline'" : ''}; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'${import.meta.env.DEV ? ' ws:' : ''}; base-uri 'self'; form-action ${formAction}`} />
   <title>{title}</title>
   <meta name="description" content={desc} />
   {noindex && <meta name="robots" content="noindex" />}

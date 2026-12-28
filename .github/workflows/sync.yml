@@ -1,0 +1,64 @@
+# Copies published finds from Attio into src/data/matches.json and publishes the site when they change.
+# Needs the repository secret ATTIO_API_KEY. See "Connect Attio" in the README.
+name: Sync finds
+
+on:
+  schedule:
+    # after the bot's morning runs
+    - cron: '0 11 * * *'
+      timezone: 'Europe/Madrid'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-finds
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Read Attio
+        env:
+          ATTIO_API_KEY: ${{ secrets.ATTIO_API_KEY }}
+        run: |
+          if [ -z "$ATTIO_API_KEY" ] && [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            echo "::notice::ATTIO_API_KEY is not set, so there is nothing to sync"
+            exit 0
+          fi
+          node scripts/sync-attio.mjs
+      - name: Commit the feed
+        id: commit
+        run: |
+          if git diff --quiet -- src/data/matches.json; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update finds from Attio" -- src/data/matches.json
+          git pull --rebase origin main
+          git push origin HEAD:main
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+
+  # A commit made with the default token does not start the Site workflow, so it is called here.
+  site:
+    needs: sync
+    if: needs.sync.outputs.changed == 'yes'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/site.yml
+    with:
+      ref: main
