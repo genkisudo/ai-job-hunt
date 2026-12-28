@@ -1,6 +1,0 @@
-[
-  { "id": "sample-1", "sample": true, "sent": "2026-03-11", "role": "Staff Designer", "firm": "Quillmark", "stage": "Applied", "next": "Follow up Mar 21", "top": 162000 },
-  { "id": "sample-2", "sample": true, "sent": "2026-03-06", "role": "Senior UX Designer", "firm": "Orrin Health", "stage": "Interview", "next": "Prep for Thursday", "top": 135000 },
-  { "id": "sample-3", "sample": true, "sent": "2026-03-03", "role": "Product Designer", "firm": "Halden Pay", "stage": "Offer", "next": "Reply by Mar 28", "top": 150000 },
-  { "id": "sample-4", "sample": true, "sent": "2026-03-12", "role": "Design Lead", "firm": "Castellan", "stage": "Closed", "next": "", "top": 170000 }
-]

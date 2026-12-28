@@ -1,8 +1,8 @@
 # Fairlead
 
-A job hunt site: upload a résumé, see a match score for every role, keep track of applications. Astro, static, no server. Built like [onchainprops](https://github.com/genkisudo/onchainprops): data files drive the pages.
+A one-page site: startup work found on X, matched to the visitor's skills. Each match has company research, people to connect with, a small project idea and advice for X. Astro, static, no server.
 
-**All firms, roles and pay in `src/data` are fictional samples.** Replace them before a real launch.
+**The matches are fictional samples.** Nothing reads X or sends alerts yet: that needs a backend, which would write `src/data/matches.json` and send the alerts.
 
 ## On your computer
 
@@ -15,29 +15,33 @@ npm run dev
 
 `npm test` checks the data and the scoring. `npm run build` writes `dist` and fails on a broken link.
 
+## Switching things on
+
+`src/config.js` holds the links that only you have:
+
+- `telegramUrl`: the bot behind "Get alerts on Telegram"
+- `emailFormUrl` and `emailField`: the form of your email service
+- `referrals`: your referral links for AI training platforms. A platform with a link gets a "Referral link" label, and a note about fees appears.
+
+While a value is empty, the page does not pretend: the alert button is off, and the platform button opens the ordinary site.
+
 ## Everyday changes
 
 | What | File |
 | --- | --- |
-| Firms, roles, pay, skill weights | `src/data/firms.json` |
+| Matches and their briefs | `src/data/matches.json` |
+| AI training platforms | `src/data/training.json` |
 | Skills and the words that count as each one | `src/data/skills.json` |
 | Sample résumé behind the default scores | `src/data/sample-resume.json` |
-| Sample tracker rows | `src/data/tracker-sample.json` |
-| Questions on the homepage | `src/data/faq.json` |
-| Other texts | `src/pages/` |
+| Questions | `src/data/faq.json` |
+| Other texts | `src/pages/`, `src/components/` |
 | Colors, sizes, components | `src/styles/global.css` |
-
-A new firm in `firms.json` gets its card, its page `/firms/<slug>/` and its roles on `/matching/`. `top: null` shows as "Not listed".
 
 ## How a score works
 
-Every role gives its skills a weight from 1 to 3. The score is the share of that weight the résumé covers, out of 100. From 70 (`FIT` in `src/lib/match.js`) the role counts as a fit. Skills are found by looking for the words in `skills.json`; no AI model is involved.
+Every match gives its skills a weight from 1 to 3. The score is the share of that weight the visitor covers, out of 100. From 70 (`FIT` in `src/lib/match.js`) it counts as a fit. Skills are found by looking for the words in `skills.json`; no AI model is involved.
 
-The résumé is read in the browser. Skills, tracker and watched firms are kept in `localStorage`.
-
-## Links to a filtered list
-
-The lists keep their filters in the address: `/matching/?filter=fits,remote&sort=pay&q=designer`.
+The résumé is read in the browser. The skills found are kept in `localStorage`.
 
 ## Publishing
 

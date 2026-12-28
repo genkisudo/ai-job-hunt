@@ -1,0 +1,29 @@
+---
+import Chevron from './Chevron.astro';
+import { sampleSkills } from '../lib/site.js';
+import { FIT, listed, score, split } from '../lib/match.js';
+const { m, open = false } = Astro.props;
+const n = score(m, sampleSkills), { got, miss } = split(m, sampleSkills);
+---
+<li class:list={['role', { 'is-fit': n >= FIT }]} id={m.id} data-kind={m.kind}>
+  <details open={open}>
+    <summary>
+      <span class="title"><b>{m.title}, {m.firm}</b><span class="place">{m.about}</span></span>
+      <span><span class={`badge badge-${m.kind.toLowerCase().replaceAll(' ', '-')}`}>{m.kind}</span></span>
+      <span class="r pay">{m.pay}</span>
+      <span class="r score"><span class="sr">Match </span><span data-score>{n} / 100</span></span>
+      <Chevron />
+    </summary>
+    <div class="role-in">
+      <p class="signal"><span class="gray">Seen on X.</span> {m.signal}</p>
+      <div class="brief">
+        <section><h4>Company research</h4><p>{m.research}</p></section>
+        <section><h4>People to connect with</h4><ul>{m.people.map(([who, why]) => <li><b>{who}</b>{why}</li>)}</ul></section>
+        <section><h4>A small project to show your skills</h4><p>{m.project}</p></section>
+        <section><h4>Your X profile and first move</h4><p>{m.profile}</p><p>{m.network}</p></section>
+        <section><h4>Skills you cover</h4><p data-got>{listed(got, 'None yet')}</p></section>
+        <section><h4>Skills you're missing</h4><p data-miss>{listed(miss, 'Nothing')}</p></section>
+      </div>
+    </div>
+  </details>
+</li>

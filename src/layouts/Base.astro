@@ -2,10 +2,11 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { to } from '../lib/site.js';
+import { emailFormUrl } from '../config.js';
 const { title, desc, ld, noindex = false } = Astro.props;
-const here = Astro.url.pathname.replace(/\/?$/, '/');
 const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
-const nav = [['Matching', '/matching/'], ['Résumé', '/resume/'], ['Tracker', '/tracker/'], ['Privacy', '/privacy/']];
+const nav = [['Your skills', '/#skills'], ['Matches', '/#matches'], ['AI training', '/#training'], ['Questions', '/#questions']];
+const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filter(Boolean).join(' ');
 ---
 <!doctype html>
 <html lang="en">
@@ -13,7 +14,7 @@ const nav = [['Matching', '/matching/'], ['Résumé', '/resume/'], ['Tracker', '
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- connect-src 'self' keeps the promise on /privacy: a page cannot send a résumé to another server -->
-  <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${import.meta.env.DEV ? " 'unsafe-inline'" : ''}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'${import.meta.env.DEV ? ' ws:' : ''}; base-uri 'self'; form-action 'self'`} />
+  <meta http-equiv="Content-Security-Policy" content={`default-src 'none'; script-src 'self'${import.meta.env.DEV ? " 'unsafe-inline'" : ''}; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'${import.meta.env.DEV ? ' ws:' : ''}; base-uri 'self'; form-action ${formAction}`} />
   <title>{title}</title>
   <meta name="description" content={desc} />
   {noindex && <meta name="robots" content="noindex" />}
@@ -32,9 +33,9 @@ const nav = [['Matching', '/matching/'], ['Résumé', '/resume/'], ['Tracker', '
   <div class="wrap nav">
     <a class="logo" href={to('/')}><Logo /><span>Fairlead</span></a>
     <nav aria-label="Main">
-      {nav.map(([t, p]) => <a href={to(p)} aria-current={here === to(p) ? 'page' : undefined}>{t}</a>)}
+      {nav.map(([t, p]) => <a href={to(p)}>{t}</a>)}
     </nav>
-    <a class="btn btn-2 login" href={to('/login/')}>Log in</a>
+    <a class="btn btn-2 login" href={to('/#alerts')}>Get alerts</a>
   </div>
 </header>
 <main>

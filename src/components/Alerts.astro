@@ -1,0 +1,31 @@
+---
+import Ropes from './Ropes.astro';
+import { emailField, emailFormUrl, telegramUrl } from '../config.js';
+const { m, n } = Astro.props;
+const closed = [!telegramUrl && 'Telegram', !emailFormUrl && 'email'].filter(Boolean);
+---
+<div class="alerts">
+  <div>
+    <p>Choose where new matches reach you. Each alert carries the score, the pay and the first thing to do.</p>
+    <div class="alert-row">
+      {telegramUrl ? <a class="btn btn-2" href={telegramUrl} target="_blank" rel="noopener">Get alerts on Telegram</a> : <button class="btn btn-2" type="button" disabled>Get alerts on Telegram</button>}
+    </div>
+    <form class="alert-row" action={emailFormUrl || undefined} method="post">
+      <label for="alert-email" class="small gray">Email</label>
+      <div class="alert-mail">
+        <input class="field" id="alert-email" type="email" name={emailField} autocomplete="email" required disabled={!emailFormUrl} />
+        <button class="btn btn-2" type="submit" disabled={!emailFormUrl}>Get email alerts</button>
+      </div>
+    </form>
+    {closed.length > 0 && <p class="small gray alert-note">Alerts by {closed.join(' and ')} aren't open yet.</p>}
+  </div>
+  <div class="stage stage-s">
+    <Ropes />
+    <div class="match">
+      <p class="small gray">Sample alert</p>
+      <p class="alert-title">{n} / 100: {m.title}, {m.firm}</p>
+      <p class="small">{m.kind}, {m.pay.replace('Up', 'up')}. {m.signal}</p>
+      <p class="small alert-next"><b>First move</b> {m.network}</p>
+    </div>
+  </div>
+</div>

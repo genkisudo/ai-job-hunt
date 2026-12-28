@@ -1,33 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { findSkills, firmFacts, score } from '../src/lib/match.js';
-import { clean, day, rows, sorted } from '../src/lib/tracker.js';
-import { readView, writeView } from '../src/lib/view.js';
+import { best, findSkills, KINDS, score, split } from '../src/lib/match.js';
+import * as config from '../src/config.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
-const firms = load('firms'), skills = load('skills'), apps = load('tracker-sample');
+const matches = load('matches'), skills = load('skills'), training = load('training');
 const have = findSkills(load('sample-resume').text, skills);
-const facts = (slug) => { const { best, roles, top } = firmFacts(firms.find((f) => f.slug === slug), have); return [best, roles, top]; };
 
-test('firm cards show the figures from the design', () => {
-  assert.deepEqual(facts('halden-pay'), ['91 / 100', '2 of 14', '$150,000']);
-  assert.deepEqual(facts('orrin-health'), ['81 / 100', '1 of 9', '$135,000']);
-  assert.deepEqual(facts('tessaly'), ['None yet', '0 of 6', 'Not listed']);
+test('the sample résumé gives the scores from the design', () => {
+  const of = (id) => score(matches.find((m) => m.id === id), have);
+  assert.equal(of('halden-pay-product-designer'), 91);
+  assert.equal(of('orrin-health-senior-ux-designer'), 81);
+  assert.equal(best(matches, have)[0].id, 'halden-pay-product-designer');
 });
 
-test('firms.json is complete', () => {
-  assert.equal(new Set(firms.map((f) => f.slug)).size, firms.length);
-  for (const f of firms) {
-    assert.match(f.slug, /^[a-z0-9-]+$/);
-    assert.ok(f.roles.length, f.name);
-    assert.equal(new Set(f.roles.map((r) => r.id)).size, f.roles.length, `${f.name}: role ids repeat`);
-    for (const r of f.roles) {
-      assert.ok(r.top === null || r.top > 0, `${f.name}, ${r.title}: top`);
-      assert.ok(Object.keys(r.skills).length, `${f.name}, ${r.title}: no skills`);
-      for (const [s, w] of Object.entries(r.skills)) assert.ok(skills[s] && [1, 2, 3].includes(w), `${f.name}, ${r.title}: ${s}`);
-    }
+test('every match has a full brief', () => {
+  assert.equal(new Set(matches.map((m) => m.id)).size, matches.length);
+  assert.deepEqual(new Set(matches.map((m) => m.kind)), new Set(KINDS));
+  for (const m of matches) {
+    assert.match(m.id, /^[a-z0-9-]+$/);
+    for (const key of ['title', 'firm', 'about', 'pay', 'signal', 'research', 'project', 'profile', 'network']) assert.ok(m[key], `${m.id}: ${key}`);
+    assert.ok(m.people.length && m.people.every(([who, why]) => who && why), `${m.id}: people`);
+    assert.ok(Object.keys(m.skills).length, `${m.id}: skills`);
+    for (const [s, w] of Object.entries(m.skills)) assert.ok(skills[s] && [1, 2, 3].includes(w), `${m.id}: ${s}`);
   }
+});
+
+test('links in config.js are empty or https, and match a platform', () => {
+  assert.deepEqual(Object.keys(config.referrals).sort(), training.map((p) => p.id).sort());
+  for (const url of [config.telegramUrl, config.emailFormUrl, ...Object.values(config.referrals)]) assert.match(url, /^$|^https:\/\/./);
 });
 
 test('skills are found as whole words, in any spelling', () => {
@@ -39,23 +41,7 @@ test('skills are found as whole words, in any spelling', () => {
 });
 
 test('scores run from 0 to 100', () => {
-  const role = { skills: { Figma: 3, SQL: 1 } };
-  assert.deepEqual([score(role, []), score(role, ['Figma']), score(role, ['Figma', 'SQL'])], [0, 75, 100]);
-});
-
-test('tracker: order, dates and safe text', () => {
-  assert.deepEqual(sorted(apps).map((a) => a.firm), ['Quillmark', 'Orrin Health', 'Halden Pay', 'Castellan']);
-  assert.deepEqual([day('2026-03-06'), day('')], ['Mar 6', 'Not set']);
-  const html = rows([{ ...apps[0], role: '<img src=x onerror=alert(1)>', next: '"&' }]);
-  assert.ok(!html.includes('<img') && html.includes('&#60;img'));
-  assert.deepEqual(clean([null, { id: 1, role: 'a', firm: 'b', stage: 'constructor' }]), []);
-  assert.deepEqual(clean('x'), []);
-});
-
-test('a view survives the address', () => {
-  const offer = { flags: ['fits', 'pay'], sorts: ['match', 'pay'] };
-  const v = { flags: ['fits', 'pay'], sort: 'pay', q: 'ux designer' };
-  assert.deepEqual(readView(writeView('?ref=x', v, offer), offer), v);
-  assert.equal(writeView('?ref=x', { flags: [], sort: 'match', q: '' }, offer), '?ref=x');
-  assert.deepEqual(readView('?filter=nope&sort=nope', offer), { flags: [], sort: 'match', q: '' });
+  const m = { skills: { SQL: 1, Figma: 3 } };
+  assert.deepEqual([score(m, []), score(m, ['Figma']), score(m, ['Figma', 'SQL'])], [0, 75, 100]);
+  assert.deepEqual(split(m, ['SQL']), { got: ['SQL'], miss: ['Figma'] });
 });

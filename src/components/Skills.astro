@@ -1,0 +1,21 @@
+---
+import { skills } from '../lib/site.js';
+---
+<div data-skills-box>
+  <div class="drop" data-drop>
+    <input class="sr" type="file" id="resume-file" accept=".pdf,.docx,.txt,.md" />
+    <label class="btn btn-1" for="resume-file">Upload your résumé</label>
+    <span class="gray">or drop the file here</span>
+  </div>
+  <details class="paste-box">
+    <summary>Paste the text instead</summary>
+    <form class="paste" data-paste>
+      <label><span class="sr">Text of your résumé</span><textarea class="field" name="text"></textarea></label>
+      <button class="btn btn-2 btn-48" type="submit">Find skills</button>
+    </form>
+  </details>
+  <p class="status" role="status" data-status></p>
+  <p class="now" data-now>No résumé yet. Scores use a sample one.</p>
+  <div class="chips">{Object.keys(skills).map((s) => <button class="chip" type="button" aria-pressed="false" data-skill={s}>{s}</button>)}</div>
+</div>
+<script>import '../scripts/skills.js';</script>
