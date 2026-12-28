@@ -1,0 +1,11 @@
+---
+import Find from './Find.astro';
+const { section, title, text, finds } = Astro.props;
+---
+<section class="sec" id={section} data-section={section}>
+  <div class="sec-side"><h2 class="h2" tabindex="-1">{title}</h2><p>{text}</p></div>
+  <div class="sec-main">
+    <ul class="roles" hidden={!finds.length}>{finds.map((f) => <Find f={f} />)}</ul>
+    <p class="empty" data-empty hidden={finds.length > 0}>Nothing new here this week. <a href="#alerts">Get alerts</a></p>
+  </div>
+</section>

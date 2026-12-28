@@ -1,8 +1,129 @@
 # Fairlead
 
-A one-page site: startup work found on X, matched to the visitor's skills. Each match has company research, people to connect with, a small project idea and advice for X. Astro, static, no server.
+[genkisudo.github.io/ai-job-hunt](https://genkisudo.github.io/ai-job-hunt/) shows early-stage crypto, fintech and AI startups found on X: what they do, who to talk to and what to ask about.
 
-**The matches are fictional samples.** Nothing reads X or sends alerts yet: that needs a backend, which would write `src/data/matches.json` and send the alerts.
+**For visitors** it is a free, open page. No account, no key, no Attio. Filters and saved finds stay in the visitor's browser.
+
+**For the owner** it is the public side of a research bot:
+
+```
+X posts -> HR bot (a Grok bot) -> your Attio -> daily sync -> this site -> everyone
+```
+
+The bot writes to a private Attio workspace. Once a day a GitHub Action copies the entries marked for publishing, and only their public fields. The Attio key is a GitHub secret: it is never in the code, the site or a visitor's browser.
+
+## Run your own copy
+
+You need a GitHub account, an [Attio](https://attio.com) workspace and a bot that can write to it.
+
+1. **Copy the repository.** Fork it, or use **Use this template** if the button is there. Keep it public for free GitHub Pages. In a fork, open **Actions** and enable workflows.
+2. **Turn on the site.** **Settings → Pages → Source → GitHub Actions**, then **Actions → Site → Run workflow**. The address appears in the run.
+3. **Set up Attio** (next section).
+4. **Tell your bot** what to write (the section after it).
+5. **Make it yours.** Change the links in `src/config.js`, above all `contactUrl`, and the texts in `src/pages/`.
+
+No Attio? The site also works if you edit `src/data/matches.json` by hand. `npm test` tells you what is wrong with an entry. Do not set the key then, because a sync would replace your edits.
+
+## Connect Attio
+
+### 1. Lists and fields
+
+Two lists, with exactly these API slugs: `target_startups` (companies) and `founders_intros` (people, for founders without a company yet). Add these fields to `target_startups`, and to `founders_intros` if you publish founders from it. The slug matters, the display name does not.
+
+| Slug | Type | What goes in |
+| --- | --- | --- |
+| `publish` | Checkbox | Ticked means public. Everything else stays private |
+| `x_post_url` | Text | Link to the X post |
+| `x_handle` | Text | The startup's or person's handle |
+| `posted_at` | Date | Date of the post. It must match the post |
+| `public_title` | Text | The role, or what the founder is building |
+| `public_signal` | Text | One line: what happened |
+| `public_research` | Text | 2 or 3 sentences about the company |
+| `public_people` | Text | One person per line: `Name \| Role \| handle \| why` |
+| `public_skills` | Text | Names from `src/data/skills.json`, with commas |
+| `public_project` | Text | A project that takes about 2 hours |
+| `public_angle` | Text | One topic to ask about |
+| `public_profile_tip` | Text | One tip for the visitor's X profile |
+| `public_pay` | Text | Optional. Only when the post names the pay |
+
+The site also reads these fields if they exist:
+
+| Slug | Used for |
+| --- | --- |
+| `opportunity_type` | Full-time, Contract, Part-time or Not hiring yet. Required in `target_startups` |
+| `pipeline_status` | `Passed` keeps an entry off the site |
+| `sector`, `target_roles` | The filters |
+| `funding_stage` | Shown as the stage |
+
+The company or person name comes from the Attio record. **Nothing else is copied**: notes, `fit_score`, intro paths and outreach stay in Attio.
+
+### 2. The key
+
+1. In Attio, open the workspace settings, then the developer or API section, and create an access token.
+2. Give it **read** access only: records, object configuration, list entries and list configuration.
+3. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**. Name: `ATTIO_API_KEY`. Value: the token.
+
+Never paste the key into a file, an issue or the bot's public description.
+
+### 3. The first sync
+
+**Actions → Sync finds → Run workflow.** The log says how many entries are on the site and why any were skipped. After that it runs daily at 11:00 Madrid time. Change `cron` and `timezone` in `.github/workflows/sync.yml` for another time.
+
+On your computer: `ATTIO_API_KEY=... node scripts/sync-attio.mjs`
+
+What the sync does:
+
+- skips an entry whose link is not an X post, whose date does not match the post, or that lacks a title, signal, handle or type
+- leaves out skills that are not in `skills.json` and people without a valid handle
+- drops open roles 30 days after the post and founders after 60
+- keeps the last good feed when Attio fails or returns nothing
+- commits `src/data/matches.json` and publishes the site only when something changed
+
+The log and `matches.json` are public. Neither mentions entries that are not ticked. Unticking an entry removes it from the site at the next sync, but it stays in the git history.
+
+## What to tell the bot
+
+Add this to your bot's instructions:
+
+```
+When you save a find to Attio, also fill its public fields. They are shown to everyone, so:
+- Use only what is in public X posts and public pages. Never copy private notes into a public field.
+- x_post_url must be the exact link of a real post you opened. posted_at is the date of that post.
+- Leave a field empty when you do not know. Never guess pay, stage or location.
+- public_signal: one line. public_research: 2 or 3 sentences.
+- public_people: one person per line as Name | Role | handle | why they matter.
+- public_skills: only names from this list, with commas: <paste the names from src/data/skills.json>
+- public_project: something a person can finish in about 2 hours.
+- public_angle: one topic to ask about. No message text, and never suggest a pitch in the first message.
+- opportunity_type: Full-time, Contract, Part-time or Not hiring yet.
+- Leave publish unticked. I check each find and tick it myself.
+```
+
+The last line is a choice. If the bot ticks `publish` itself, whatever it writes goes public without anyone reading it first.
+
+## Other content
+
+| What | File |
+| --- | --- |
+| Telegram, email and referral links, contact link | `src/config.js` |
+| Weekly section: learn, meet, build. Hidden while the file is `{}` | `src/data/weekly.json` |
+| Skills in the filter | `src/data/skills.json` |
+| AI training platforms | `src/data/training.json` |
+| Questions | `src/data/faq.json` |
+| Other texts | `src/pages/`, `src/components/` |
+| Colors, sizes, components | `src/styles/global.css` |
+
+`weekly.json` looks like this. `url` is optional:
+
+```json
+{
+  "learn": { "text": "...", "url": "https://..." },
+  "meet": { "text": "..." },
+  "project": { "text": "..." }
+}
+```
+
+An empty link in `src/config.js` switches its button off, or for a training platform opens the ordinary site without a referral label. Alerts are one digest for everyone; the site only collects sign-ups, and sending the digest is up to your bot or email service. Link to a card as `/#<id>`, with the `id` from `matches.json`.
 
 ## On your computer
 
@@ -13,36 +134,4 @@ npm ci
 npm run dev
 ```
 
-`npm test` checks the data and the scoring. `npm run build` writes `dist` and fails on a broken link.
-
-## Switching things on
-
-`src/config.js` holds the links that only you have:
-
-- `telegramUrl`: the bot behind "Get alerts on Telegram"
-- `emailFormUrl` and `emailField`: the form of your email service
-- `referrals`: your referral links for AI training platforms. A platform with a link gets a "Referral link" label, and a note about fees appears.
-
-While a value is empty, the page does not pretend: the alert button is off, and the platform button opens the ordinary site.
-
-## Everyday changes
-
-| What | File |
-| --- | --- |
-| Matches and their briefs | `src/data/matches.json` |
-| AI training platforms | `src/data/training.json` |
-| Skills and the words that count as each one | `src/data/skills.json` |
-| Sample résumé behind the default scores | `src/data/sample-resume.json` |
-| Questions | `src/data/faq.json` |
-| Other texts | `src/pages/`, `src/components/` |
-| Colors, sizes, components | `src/styles/global.css` |
-
-## How a score works
-
-Every match gives its skills a weight from 1 to 3. The score is the share of that weight the visitor covers, out of 100. From 70 (`FIT` in `src/lib/match.js`) it counts as a fit. Skills are found by looking for the words in `skills.json`; no AI model is involved.
-
-The résumé is read in the browser. The skills found are kept in `localStorage`.
-
-## Publishing
-
-`.github/workflows/site.yml` tests and builds each pull request. To publish `main` on GitHub Pages: **Settings → Pages → Source → GitHub Actions**, then run the **Site** workflow. The address prefix is picked up by itself.
+`npm test` checks the data, the sync and the ranking. `npm run build` writes `dist` and fails on a broken link. The Site workflow runs both on every pull request and publishes `main`.

@@ -1,12 +1,11 @@
 ---
 import Ropes from './Ropes.astro';
 import { emailField, emailFormUrl, telegramUrl } from '../config.js';
-const { m, n } = Astro.props;
 const closed = [!telegramUrl && 'Telegram', !emailFormUrl && 'email'].filter(Boolean);
 ---
 <div class="alerts">
   <div>
-    <p>Choose where new matches reach you. Each alert carries the score, the pay and the first thing to do.</p>
+    <p>One digest of new finds, the same for everyone. It is not matched to your filter.</p>
     <div class="alert-row">
       {telegramUrl ? <a class="btn btn-2" href={telegramUrl} target="_blank" rel="noopener">Get alerts on Telegram</a> : <button class="btn btn-2" type="button" disabled>Get alerts on Telegram</button>}
     </div>
@@ -22,10 +21,12 @@ const closed = [!telegramUrl && 'Telegram', !emailFormUrl && 'email'].filter(Boo
   <div class="stage stage-s">
     <Ropes />
     <div class="match">
-      <p class="small gray">Sample alert</p>
-      <p class="alert-title">{n} / 100: {m.title}, {m.firm}</p>
-      <p class="small">{m.kind}, {m.pay.replace('Up', 'up')}. {m.signal}</p>
-      <p class="small alert-next"><b>First move</b> {m.network}</p>
+      <h3 class="h2">In every alert</h3>
+      <dl class="facts">
+        <div><dt>The signal</dt><dd>One line</dd></div>
+        <div><dt>The full card</dt><dd>Link to this site</dd></div>
+        <div><dt>The source</dt><dd>Link to the X post</dd></div>
+      </dl>
     </div>
   </div>
 </div>

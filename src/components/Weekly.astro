@@ -1,0 +1,18 @@
+---
+import weekly from '../data/weekly.json';
+const parts = [['learn', 'Learn'], ['meet', 'Meet'], ['project', 'Build']].filter(([k]) => weekly[k]?.text);
+---
+{parts.length > 0 && (
+  <section class="sec" id="week">
+    <div class="sec-side"><h2 class="h2">This week</h2><p>One thing to learn about AI, one way to meet people and one project idea.</p></div>
+    <div class="sec-main cards">
+      {parts.map(([k, label]) => (
+        <article class="card">
+          <h3 class="h2">{label}</h3>
+          <p>{weekly[k].text}</p>
+          {weekly[k].url && <div class="card-act"><a class="btn btn-2 btn-48" href={weekly[k].url} target="_blank" rel="noopener">Open<span class="sr"> the link for {label}</span></a></div>}
+        </article>
+      ))}
+    </div>
+  </section>
+)}

@@ -1,0 +1,39 @@
+---
+import Chevron from './Chevron.astro';
+import { day, xUrl } from '../lib/feed.js';
+const { f } = Astro.props;
+const facts = [['Pay', f.pay], ['Stage', f.stage], ['Role', f.roles.join(', ')], ['Sector', f.sectors.join(', ')]].filter(([, v]) => v);
+---
+<li class="role" id={f.id}>
+  <details>
+    <summary>
+      <span class="title"><b>{f.title}</b><span class="place">{f.firm}, @{f.x_handle}</span><span class="line">{f.signal}</span></span>
+      <span class="tag"><span class:list={['badge', `badge-${f.kind.toLowerCase().replaceAll(' ', '-')}`]}>{f.kind}</span></span>
+      <span class="r when"><time datetime={f.posted_at}>{day(f.posted_at)}</time><span class="score num" data-score hidden></span></span>
+      <Chevron />
+    </summary>
+    <div class="role-in">
+      <div class="btns">
+        <a class="btn btn-2 btn-48" href={f.x_post_url} target="_blank" rel="noopener">See the post on X</a>
+        <a class="btn btn-text" href={xUrl(f.x_handle)} target="_blank" rel="noopener">@{f.x_handle}</a>
+      </div>
+      {facts.length > 0 && <dl class="facts-line">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+      <div class="brief">
+        {f.research && <section><h3>Company research</h3><p>{f.research}</p></section>}
+        {f.people.length > 0 && (
+          <section><h3>People on X</h3>
+            <ul>{f.people.map((p) => <li><b>{p.name}</b>{p.role && `, ${p.role}`} <a href={xUrl(p.handle)} target="_blank" rel="noopener">@{p.handle}</a>{p.why && <span class="why">{p.why}</span>}</li>)}</ul>
+          </section>
+        )}
+        {f.project && <section><h3>A 2-hour project</h3><p>{f.project}</p></section>}
+        {f.angle && <section><h3>What to ask about</h3><p>{f.angle}</p></section>}
+        {f.profile_tip && <section><h3>Your X profile</h3><p>{f.profile_tip}</p></section>}
+        {f.skills.length > 0 && <section><h3>Skills they likely need</h3><ul class="skill-list">{f.skills.map((s) => <li data-skill={s}>{s}</li>)}</ul></section>}
+      </div>
+      <div class="btns">
+        <button class="btn btn-2 btn-48" type="button" data-save aria-pressed="false">Save</button>
+        <button class="btn btn-text" type="button" data-dismiss>Dismiss</button>
+      </div>
+    </div>
+  </details>
+</li>

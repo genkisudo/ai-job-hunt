@@ -1,69 +1,60 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import Skills from '../components/Skills.astro';
-import Match from '../components/Match.astro';
+import Filter from '../components/Filter.astro';
+import FindList from '../components/FindList.astro';
+import Weekly from '../components/Weekly.astro';
 import Alerts from '../components/Alerts.astro';
 import Training from '../components/Training.astro';
 import Ropes from '../components/Ropes.astro';
 import Chevron from '../components/Chevron.astro';
 import faq from '../data/faq.json';
-import { matches, sampleSkills } from '../lib/site.js';
-import { best, KINDS, score, split } from '../lib/match.js';
+import { current, updated } from '../lib/site.js';
+import { day } from '../lib/feed.js';
 
-const ranked = best(matches, sampleSkills);
-const [top] = ranked, n = score(top, sampleSkills), { got, miss } = split(top, sampleSkills);
+const finds = current(new Date().toISOString().slice(0, 10)), of = (section) => finds.filter((f) => f.section === section);
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Fairlead: startup work on X that fits your skills" desc="Fairlead finds startups, open jobs, contracts, gigs and founders who may hire soon on X, and matches them to your skills." ld={ld}>
+<Base title="Fairlead: the right people at early startups, on X" desc="Early-stage crypto, fintech and AI startups found on X, with company research, people to follow and what to ask them. Free, no account." ld={ld}>
 <div class="wrap">
   <section class="hero">
     <div>
-      <h1 class="h1">Find startup work on X that fits your skills</h1>
-      <p class="lead">Fairlead looks through X for startups, open jobs, contracts, gigs and founders who may hire soon. You get the ones that match what you can do.</p>
+      <h1 class="h1">Know who to talk to at early startups</h1>
+      <p class="lead">Fairlead finds crypto, fintech and AI startups on X, researches each one, and shows you who to follow and what to ask about. Free, no account.</p>
       <div class="btns">
-        <a class="btn btn-1" href="#skills">Upload your résumé</a>
-        <a class="btn btn-text" href="#matches">See a match</a>
+        <a class="btn btn-1" href="#finds">See this week's finds</a>
+        <a class="btn btn-text" href="#alerts">Get alerts</a>
       </div>
     </div>
     <div class="stage">
       <Ropes />
       <div class="match">
-        <div class="firm-id"><span class="mark" aria-hidden="true">{top.firm[0]}</span><div><h2 class="h2">{top.title}</h2><p>{top.firm}, {top.about.split(', ').pop()}</p></div></div>
-        <p class="match-score num">{n} <small>/ 100</small></p>
+        <h2 class="h2">In every find</h2>
         <dl class="facts">
-          <div><dt>Skills covered</dt><dd>{got.length} of {got.length + miss.length}</dd></div>
-          <div><dt>Missing</dt><dd>{miss.join(', ')}</dd></div>
-          <div><dt>Pay</dt><dd>{top.pay}</dd></div>
+          <div><dt>The source</dt><dd>A real X post</dd></div>
+          <div><dt>The company</dt><dd>Short research</dd></div>
+          <div><dt>The people</dt><dd>Who and why</dd></div>
+          <div><dt>To show your skills</dt><dd>A 2-hour project</dd></div>
+          <div><dt>To start talking</dt><dd>One thing to ask</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <Section id="skills" title="Your skills" text="PDF, Word (.docx) or plain text. The file is read in this browser and never sent to a server. Then add what we missed and remove what doesn't apply.">
-    <Skills />
-  </Section>
+  <section class="sec" id="finds">
+    <div class="sec-side"><h2 class="h2">This week's finds</h2><p>Filter them to your background, or skip this and see everything.{updated && ` Updated ${day(updated)}.`}</p></div>
+    <div class="sec-main"><Filter /></div>
+  </section>
+  <FindList section="roles" title="Open roles and gigs" text="Full-time, contract and part-time work, posted by a founder, a hiring lead or the startup itself." finds={of('roles')} />
+  <FindList section="founders" title="Founders who may hire soon" text="People who left a top company to build, work in stealth, or just launched or raised money." finds={of('founders')} />
+  <Weekly />
 
-  <Section id="matches" title="Matches" text="Each one comes with company research, people to connect with, a small project idea and advice for X. Fairlead never applies or messages anyone for you.">
-    <div data-matches>
-      <div class="chips kinds">
-        <button class="chip" type="button" aria-pressed="true" data-kind-tab="">All</button>
-        {KINDS.map((k) => <button class="chip" type="button" aria-pressed="false" data-kind-tab={k}>{k}</button>)}
-      </div>
-      <p class="under src"><span><span data-source>Scored against a sample résumé.</span> <a href="#skills" data-source-link>Use your own</a></span></p>
-      <ul class="roles">{ranked.map((m, i) => <Match m={m} open={i === 0} />)}</ul>
-      <p class="under">Sample matches. All sample companies are fictional.</p>
-    </div>
+  <Section id="alerts" title="Alerts" text="New finds on Telegram or by email, so you don't have to watch X all day.">
+    <Alerts />
   </Section>
-
-  <Section id="alerts" title="Alerts" text="New matches on Telegram or by email, so you don't have to watch X all day.">
-    <Alerts m={top} n={n} />
-  </Section>
-
   <Section id="training" title="AI training jobs" text="Paid work that teaches AI models what you know. Useful income while you look.">
     <Training />
   </Section>
-
   <Section id="questions" title="Questions">
     <div class="qa">
       {faq.map(({ q, a }) => <details><summary>{q}<Chevron /></summary><p>{a}</p></details>)}
@@ -71,4 +62,4 @@ const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f
   </Section>
 </div>
 </Base>
-<script>import '../scripts/matches.js';</script>
+<script>import '../scripts/feed.js';</script>

@@ -1,16 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
-import { emailFormUrl, telegramUrl } from '../config.js';
+import { contactUrl, emailFormUrl, telegramUrl } from '../config.js';
 ---
-<Base title="Privacy: what stays in your browser | Fairlead" desc="Your résumé is read in your browser and never uploaded. See what is saved and delete it.">
+<Base title="Privacy: what stays in your browser | Fairlead" desc="Fairlead has no accounts and no analytics. See what is saved in your browser and delete it.">
 <div class="wrap">
   <header class="page-head">
     <h1 class="h1-page">Privacy</h1>
-    <p class="lead">Your résumé never leaves your device. The site has no analytics and no advertising.</p>
+    <p class="lead">There are no accounts and no analytics. We never see your filter or what you save.</p>
   </header>
-  <Section title="Your résumé">
-    <div class="prose"><p>The file is opened and searched for skills inside your browser. Its text is not saved. The file name, the date and the list of skills are kept in this browser only, and clearing your browser data deletes them.</p></div>
+  <Section title="In your browser">
+    <div class="prose"><p>Your filter and the finds you save or dismiss are kept in this browser only. Clearing your browser data deletes them.</p></div>
+  </Section>
+  <Section title="People in the finds">
+    <div class="prose"><p>Finds use public posts and public profiles on X. If a card is about you and you want it changed or removed, <a href={contactUrl}>tell us here</a>.</p></div>
   </Section>
   {(emailFormUrl || telegramUrl) && (
     <Section title="Alerts">
@@ -21,7 +24,7 @@ import { emailFormUrl, telegramUrl } from '../config.js';
     </Section>
   )}
   <Section title="Other sites">
-    <div class="prose"><p>Links in the AI training section open sites with their own privacy rules. The company that hosts this site can see ordinary visit records, such as your IP address and the pages you open.</p></div>
+    <div class="prose"><p>Links to X and to AI training platforms open sites with their own privacy rules. The company that hosts this site can see ordinary visit records, such as your IP address and the pages you open.</p></div>
   </Section>
   <Section title="Delete it" text="This cannot be undone.">
     <div class="btns"><button class="btn btn-2" type="button" data-clear>Delete my data</button><p class="status" role="status" data-status></p></div>

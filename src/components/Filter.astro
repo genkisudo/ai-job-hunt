@@ -1,0 +1,31 @@
+---
+import skills from '../data/skills.json';
+import { KINDS, ROLES, SECTORS } from '../lib/feed.js';
+const groups = [['roles', 'Role', ROLES], ['sectors', 'Sector', SECTORS], ['kinds', 'Type of work', KINDS]];
+---
+<div class="filter" data-filter>
+  {groups.map(([group, label, values]) => (
+    <div class="filter-row" role="group" aria-label={label}>
+      <span class="gray small">{label}</span>
+      <div class="chips">{values.map((v) => <button class="chip" type="button" aria-pressed="false" data-group={group} data-value={v}>{v}</button>)}</div>
+    </div>
+  ))}
+  <details class="filter-skills">
+    <summary data-skill-count>Add skills</summary>
+    {Object.entries(skills).map(([role, list]) => (
+      <div class="filter-row" role="group" aria-label={`${role} skills`}>
+        <span class="gray small">{role}</span>
+        <div class="chips">{list.map((v) => <button class="chip" type="button" aria-pressed="false" data-group="skills" data-value={v}>{v}</button>)}</div>
+      </div>
+    ))}
+  </details>
+  <div class="filter-end">
+    <div class="chips" role="group" aria-label="Show">
+      <button class="chip" type="button" aria-pressed="true" data-view="all">All finds</button>
+      <button class="chip" type="button" aria-pressed="false" data-view="saved">Saved 0</button>
+      <button class="chip" type="button" aria-pressed="false" data-view="dismissed">Dismissed 0</button>
+    </div>
+    <button class="btn btn-text" type="button" data-clear hidden>Clear</button>
+  </div>
+  <p class="status is-bad" role="status" data-status></p>
+</div>
