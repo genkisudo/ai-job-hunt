@@ -15,12 +15,12 @@ import { day } from '../lib/feed.js';
 const finds = current(new Date().toISOString().slice(0, 10)), of = (section) => finds.filter((f) => f.section === section);
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
 ---
-<Base title="Fairlead: the right people at early startups, on X" desc="Early-stage crypto, fintech and AI startups found on X, with company research, people to follow and what to ask them. Free, no account." ld={ld}>
+<Base title="Fairlead: the right people at AI, crypto and fintech startups" desc="Early-stage AI, crypto and fintech startups found on X, with company research, people to follow and what to ask them. Free, no account." ld={ld}>
 <div class="wrap">
   <section class="hero">
     <div>
-      <h1 class="h1">Know who to talk to at early startups</h1>
-      <p class="lead">Fairlead finds crypto, fintech and AI startups on X, researches each one, and shows you who to follow and what to ask about. Free, no account.</p>
+      <h1 class="h1">Know who to talk to at AI, crypto and fintech startups</h1>
+      <p class="lead">Fairlead finds early-stage startups on X, researches each one, and shows you who to follow and what to ask about. Free, no account.</p>
       <div class="btns">
         <a class="btn btn-1" href="#finds">See this week's finds</a>
         <a class="btn btn-text" href="#alerts">Get alerts</a>
