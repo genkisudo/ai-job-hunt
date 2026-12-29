@@ -1,6 +1,6 @@
 # Fairlead
 
-[genkisudo.github.io/ai-job-hunt](https://genkisudo.github.io/ai-job-hunt/) shows early-stage crypto, fintech and AI startups found on X: what they do, who to talk to and what to ask about.
+[genkisudo.github.io/ai-job-hunt](https://genkisudo.github.io/ai-job-hunt/) shows early-stage AI, crypto and fintech startups found on X: what they do, who to talk to and what to ask about.
 
 **For visitors** it is a free, open page. No account, no key, no Attio. Filters and saved finds stay in the visitor's browser.
 

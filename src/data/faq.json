@@ -1,6 +1,6 @@
 [
   { "q": "Do I need an account?", "a": "No. The site is free and open to everyone. Your filter and the finds you save or dismiss stay in this browser." },
-  { "q": "Where do the finds come from?", "a": "From public posts on X. A research bot looks for early-stage crypto, fintech and AI startups, reads up on each one and writes the card. Research can be wrong, so check the post before you act on it." },
+  { "q": "Where do the finds come from?", "a": "From public posts on X. A research bot looks for early-stage AI, crypto and fintech startups, reads up on each one and writes the card. Research can be wrong, so check the post before you act on it." },
   { "q": "Does Fairlead apply or message people for me?", "a": "No. It shows who to talk to and what to ask about. Every application, reply and message is yours to write." },
   { "q": "How does the filter work?", "a": "Role, sector and type hide finds that clearly don't match. Skills change the order: finds that need more of the skills you picked come first." },
   { "q": "How long does a find stay here?", "a": "Open roles leave 30 days after the post, and founders after 60 days." },
