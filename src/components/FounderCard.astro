@@ -1,0 +1,37 @@
+---
+import { day, xUrl } from '../lib/feed.js';
+const { f } = Astro.props;
+const source = f.x_post;
+const sourceIsX = /^https:\/\/x\.com\//.test(source);
+const facts = [['Sector', f.sector]].filter(([, v]) => v);
+const background = f.background && f.background.toLowerCase() !== 'founder' ? f.background : '';
+---
+<li class="find-card" id={f.id}>
+  <article class="card">
+    <div class="firm-id">
+      <span class="mark" aria-hidden="true">{(f.founder || f.company)[0]}</span>
+      <div>
+        <h3 class="h2">{f.founder || f.company}</h3>
+        <p>{[f.founder && f.company, f.handle && `@${f.handle}`].filter(Boolean).join(' · ') || f.sector}</p>
+      </div>
+    </div>
+    {background && <p class="find-bg"><span class="gray">Background</span> {background}</p>}
+    {f.signal && <p class="find-signal"><span class="gray">Signal</span> {f.signal}</p>}
+    {facts.length > 0 && <dl class="facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>}
+    {f.project && <section><h4>A 2-hour proof-of-work project</h4><p>{f.project}</p></section>}
+    {f.topic && <section><h4>Ask them about</h4><p>{f.topic}</p></section>}
+    {f.skills.length > 0 && <ul class="skill-list">{f.skills.map((s) => <li data-skill={s}>{s}</li>)}</ul>}
+    <div class="card-act">
+      <div class="btns">
+        {source && <a class="btn btn-2 btn-48" href={source} target="_blank" rel="noopener">{sourceIsX ? 'See the post on X' : 'See the source'}</a>}
+        {f.handle && <a class="btn btn-text" href={xUrl(f.handle)} target="_blank" rel="noopener">@{f.handle}</a>}
+      </div>
+      <div class="btns find-save">
+        <button class="btn btn-2 btn-48" type="button" data-save aria-pressed="false">Save</button>
+        <button class="btn btn-text" type="button" data-dismiss>Dismiss</button>
+        {f.posted_at && <time class="when" datetime={f.posted_at}>{day(f.posted_at)}</time>}
+        <span class="score num" data-score hidden></span>
+      </div>
+    </div>
+  </article>
+</li>

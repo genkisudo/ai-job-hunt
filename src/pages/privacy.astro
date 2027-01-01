@@ -13,7 +13,7 @@ import { contactUrl, emailFormUrl, telegramUrl } from '../config.js';
     <div class="prose"><p>Your filter and the finds you save or dismiss are kept in this browser only. Clearing your browser data deletes them.</p></div>
   </Section>
   <Section title="People in the finds">
-    <div class="prose"><p>Finds use public posts and public profiles on X. If a card is about you and you want it changed or removed, <a href={contactUrl}>tell us here</a>.</p></div>
+    <div class="prose"><p>Finds use public job pages, public posts and public profiles. If a card is about you and you want it changed or removed, <a href={contactUrl}>tell us here</a>.</p></div>
   </Section>
   {(emailFormUrl || telegramUrl) && (
     <Section title="Alerts">
@@ -24,7 +24,7 @@ import { contactUrl, emailFormUrl, telegramUrl } from '../config.js';
     </Section>
   )}
   <Section title="Other sites">
-    <div class="prose"><p>Links to X and to AI training platforms open sites with their own privacy rules. The company that hosts this site can see ordinary visit records, such as your IP address and the pages you open.</p></div>
+    <div class="prose"><p>Links to X, job pages and AI training platforms open sites with their own privacy rules. The company that hosts this site can see ordinary visit records, such as your IP address and the pages you open.</p></div>
   </Section>
   <Section title="Delete it" text="This cannot be undone.">
     <div class="btns"><button class="btn btn-2" type="button" data-clear>Delete my data</button><p class="status" role="status" data-status></p></div>

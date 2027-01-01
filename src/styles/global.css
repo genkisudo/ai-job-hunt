@@ -50,7 +50,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .nav nav { display: flex; gap: 36px; font-size: 16px; font-weight: 500; }
 .nav nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: none; }
 .nav nav a:hover { color: var(--blue); }
-.login { min-height: 44px; padding: 0 20px; font-size: 16px; }
+.login { min-height: 44px; padding: 8px 16px; font-size: 16px; line-height: 1.2; max-width: 16rem; }
 .head { border-bottom: 1px solid var(--line); }
 .foot { border-top: 1px solid var(--line); font-size: 15px; color: var(--gray); }
 .foot .wrap { padding-top: 18px; padding-bottom: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 32px; }
@@ -80,6 +80,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* firm card */
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.find-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.find-card .card { height: 100%; }
+.find-card h4 { margin: 0 0 6px; font-size: 16px; font-weight: 500; }
+.find-card section p, .find-bg, .find-signal { color: var(--gray); text-wrap: pretty; }
+.find-bg .gray, .find-signal .gray { display: block; margin-bottom: 2px; font-size: 15px; }
+.find-signal { color: var(--ink); }
+.find-save { margin-top: 8px; }
+.find-card .when, .find-card .score { font-size: 15px; color: var(--gray); }
+.role-rows { border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+.role-rows li { display: grid; grid-template-columns: 140px minmax(0, 1.4fr) minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; min-height: 48px; padding: 8px 20px; font-size: 15px; }
+.role-rows a { display: inline-flex; align-items: center; min-height: 44px; }
+.role-rows li + li { border-top: 1px solid var(--line-soft); }
+.role-rows a { text-decoration: none; }
+.sec-feed { padding-bottom: 80px; }
 .card { border: 1px solid var(--line); border-radius: var(--r-card); background: #fff; padding: 24px; display: flex; flex-direction: column; gap: 20px; transition: border-color .15s, box-shadow .15s; }
 .card:hover { border-color: var(--blue); box-shadow: 0 30px 60px -30px rgb(10 31 51 / .22); }
 .card:hover .btn-2 { background: var(--blue); border-color: var(--blue); color: #fff; }
@@ -102,6 +117,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .chip:hover { background: var(--mist); }
 .chip[aria-pressed=true] { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-deep); }
 .under { margin-top: 20px; font-size: 15px; color: var(--gray); }
+.under a { display: inline-flex; align-items: center; min-height: 44px; }
 .under.src { margin: 16px 0; }
 .badge { display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 6px; border: 1px solid; font-size: 15px; line-height: 1; font-weight: 500; white-space: nowrap; }
 .badge-contract, .badge-part-time { background: var(--line-soft); border-color: var(--line-soft); color: var(--ink); }
@@ -193,7 +209,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .alerts { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .stage { min-height: 500px; padding: 20px; }
   .page-head { padding-top: 48px; padding-bottom: 48px; }
-  .cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+  .cards, .cards-2, .find-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); }
+  .role-rows li { grid-template-columns: minmax(0, 1fr); }
   .stage-s { min-height: 400px; }
   .sec { padding-bottom: 56px; }
 }

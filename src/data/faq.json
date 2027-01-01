@@ -1,8 +1,11 @@
 [
   { "q": "Do I need an account?", "a": "No. The site is free and open to everyone. Your filter and the finds you save or dismiss stay in this browser." },
-  { "q": "Where do the finds come from?", "a": "From public posts on X. A research bot looks for early-stage crypto, fintech and AI startups, reads up on each one and writes the card. Research can be wrong, so check the post before you act on it." },
-  { "q": "Does Fairlead apply or message people for me?", "a": "No. It shows who to talk to and what to ask about. Every application, reply and message is yours to write." },
+  { "q": "Is Fairlead a job board?", "a": "No. Plenty of tools already list open roles. Fairlead is for getting in early: fresh startups and founders who just left top companies, even when there is no opening yet." },
+  { "q": "Who is Fairlead for?", "a": "Data, ops and analyst people who want to work at crypto, prediction-market, fintech and AI startups. X is the main channel for finding those teams and starting a conversation." },
+  { "q": "Where do the finds come from?", "a": "From the owner's tracker: public posts, public company pages and public job pages. Research can be wrong, so check the source before you act on it." },
+  { "q": "Does Fairlead apply or message people for me?", "a": "No. It shows who to talk to and one topic to ask about. It does not draft or send DMs. Every application, reply and message is yours to write." },
+  { "q": "What is the free pilot?", "a": "3–5 free 1:1 pilot calls now. You can run a shared Grok Bot template if you have your own Grok Bot subscription, or the owner can run the search and hand over the outputs if you do not." },
   { "q": "How does the filter work?", "a": "Role, sector and type hide finds that clearly don't match. Skills change the order: finds that need more of the skills you picked come first." },
-  { "q": "How long does a find stay here?", "a": "Open roles leave 30 days after the post, and founders after 60 days." },
-  { "q": "How does Fairlead make money?", "a": "From referral links in the AI training section, which are marked when they are used. They never affect the finds." }
+  { "q": "How long does a find stay here?", "a": "Founder finds leave after 60 days. Open roles, when listed, leave after 30 days." },
+  { "q": "How does Fairlead make money?", "a": "The pilot calls are free. Referral links in the AI training section, which are marked when they are used, are a side resource. They never affect the finds." }
 ]
