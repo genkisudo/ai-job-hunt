@@ -1,6 +1,6 @@
 ---
 name: job-search-loop
-description: X-first job search for crypto, fintech and AI startups. Use when someone wants a job, contract or gig at an early-stage startup and wants to get in before the role is posted. Runs a 5-step loop: narrow segment, profile audit and content plan, long list of 100-200 companies, cut to a shortlist, then learn, build proof-of-work projects and repeat. Never applies for jobs.
+description: X-first job search for crypto, fintech and AI startups. Use when someone wants a job, contract or gig at an early-stage startup and wants to get in before the role is posted. Runs a 5-step loop: narrow segment, profile audit and content plan, long list of 100-200 companies, cut to a shortlist (cold email founders where there's no referral), then learn, build proof-of-work projects and repeat. Never applies for jobs.
 ---
 
 # Job Search Loop (get in before the role is posted)
@@ -67,8 +67,31 @@ About 3 posts and 10 thoughtful replies a week on X, plus 1 LinkedIn post a week
 - Crypto stopping rule: down-rank if 30-day revenue is under about $100k or down more than 40% vs the prior 30 days, and there was no raise in the last 90 days. Log every cut with its reason.
 - Score survivors 1-10 on: getting in early (no role posted yet, founder pedigree, raise, launch or founder departure in the last 60 days), problem fit with your rare skills, role fit, location fit, traction, and founder accessibility on X. Drop anything under 7.
 - Shortlist about 30, keeping founders without posted roles separate from companies with a posted role.
-- For the top companies, note referral paths: founders, early employees and investors on X, and shared backgrounds (past employers, communities, alumni).
+- For the top companies, note referral paths: founders, early employees and investors on X, and shared backgrounds (past employers, communities, alumni). No referral path? Use step 4b.
 - Track target companies in a simple CRM or sheet (status: Spotted, Researching, Seeking Intro, In Conversation, Passed). Track actual applications in a separate sheet (date, company, role, link, channel, status, follow-up date).
+
+## Step 4b. No referral path? Cold email the decision-maker
+Based on Ben Lang's "The guide to getting a job with cold email" (https://x.com/benln/status/2018035287851704556). Use it for a shortlisted company only after checking for a warm path (shared employers, communities, early employees or investors on X) and finding none. A referral still beats a cold email.
+- **Don't wait for a posted role.** Any startup can be emailed, even with no opening, a different city, or a degree requirement. The best timing is just after a raise, a launch, or a founder post about the problem.
+- **Who:** the person who would hire for the role family. If that's unclear, or the company has fewer than ~50 people, the CEO or founder.
+- **Email address:** first check public sources (the company site, X bio, blog, GitHub commits). Otherwise use the common pattern `firstname@company.com`, or a finder tool (e.g. Clay) if one is connected. Mark it as verified or guessed. Use only public or work contact details.
+- **Cold-email brief per company** (the default output):
+  - Recipient, their role, and the address with its confidence.
+  - Why now: the raise, launch or post, with a link.
+  - Why they should care: 1–2 specific proof points from the user's work that match this company's problem, ideally the 2-hour proof-of-work project from step 5.
+  - One clear ask, e.g. "Worth a 15-minute chat?" or one specific question.
+- **Format:** who you are, why you're reaching out, why they should care, then the ask.
+- **Checklist for the user's draft:**
+  - About 200 words or fewer.
+  - Plain words and no buzzwords: swap "drove impact" for the real number. Read it out loud, and it should sound like a human.
+  - Exactly one specific ask.
+  - Specific, with examples, not vague.
+  - Honest: no fake personalization or fake fandom. "Saw you just raised" is fine.
+- **Follow up once or twice** at most, a few days to a week apart, then stop.
+- **Volume:** plan for ~30 companies over time, since most won't reply for reasons outside the user's control (busy, not a priority, spam folder). Feed the results into the step 5 funnel rule.
+- **Tracking:** log the date sent, follow-ups and outcome in a separate applications sheet, and update the outcome in the target tracker.
+- **X DM instead** only when the founder is active on X with open DMs. The same rules apply.
+- Give the brief and review the user's draft. Write the email itself only when the user asks for that specific message.
 
 ## Step 5. Learn, build pet projects, repeat
 - Find the 2-3 skills the shortlist asks for most, plus gaps for role families that need upskilling. Always include one concrete LLM or agent skill to practice this week.
