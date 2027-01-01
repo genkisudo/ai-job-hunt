@@ -5,7 +5,7 @@ import { to } from '../lib/site.js';
 import { emailFormUrl, pilotHref } from '../config.js';
 const { title, desc, ld, noindex = false } = Astro.props;
 const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
-const nav = [['Founders', '/#founders'], ['What you get', '/#offer'], ['Pilot', '/#pilot'], ['Questions', '/#questions']];
+const nav = [['Founders', '/#founders'], ['Skill', '/#skill'], ['Pilot', '/#pilot'], ['Questions', '/#questions']];
 const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filter(Boolean).join(' ');
 ---
 <!doctype html>
@@ -43,7 +43,7 @@ const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filt
 <footer class="foot">
   <div class="wrap">
     <span>© 2026 Fairlead</span>
-    <div><a href={to('/privacy/')}>Privacy</a><a href="#top">Back to top</a></div>
+    <div><a href={to('/#skill')}>Skill</a><a href={to('/privacy/')}>Privacy</a><a href="#top">Back to top</a></div>
   </div>
 </footer>
 </body>

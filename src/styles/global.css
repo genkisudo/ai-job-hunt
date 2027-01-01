@@ -187,6 +187,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .prose { max-width: 680px; }
 .prose p + p, .prose ul { margin-top: 16px; }
 .prose li { padding: 12px 0; border-top: 1px solid var(--line-soft); }
+.skill-steps { margin-top: 20px; }
+.skill-steps summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 44px; font-weight: 500; cursor: pointer; list-style: none; }
+.skill-steps summary::-webkit-details-marker { display: none; }
+.skill-steps summary svg { flex: none; transition: transform .2s; }
+.skill-steps[open] summary svg { transform: rotate(180deg); }
+.skill-steps ol { margin: 8px 0 0; padding: 0 0 0 1.2em; color: var(--gray); }
+.skill-steps li + li { margin-top: 6px; }
 .qa details { border-top: 1px solid var(--line-soft); }
 .qa details:first-child { border-top: 0; }
 .qa summary { display: flex; justify-content: space-between; align-items: center; gap: 24px; min-height: 60px; padding: 12px 0; font-weight: 500; cursor: pointer; list-style: none; }

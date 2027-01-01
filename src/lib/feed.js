@@ -5,7 +5,7 @@ export const KINDS = ['Full-time', 'Contract', 'Part-time', 'Not hiring yet'];
 /** Days that a find stays on the site after its post. */
 export const MAX_AGE = { roles: 30, founders: 60 };
 /** Anchors of the page. A find cannot use them as its id. */
-export const RESERVED = ['top', 'finds', 'roles', 'founders', 'week', 'alerts', 'training', 'questions', 'offer', 'pilot'];
+export const RESERVED = ['top', 'finds', 'roles', 'founders', 'week', 'alerts', 'training', 'questions', 'offer', 'pilot', 'skill'];
 
 const DAY = 86400000;
 export const HANDLE = /^[A-Za-z0-9_]{1,15}$/;
