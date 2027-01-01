@@ -192,7 +192,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skill-steps summary::-webkit-details-marker { display: none; }
 .skill-steps summary svg { flex: none; transition: transform .2s; }
 .skill-steps[open] summary svg { transform: rotate(180deg); }
-.skill-steps ol { margin: 8px 0 0; padding: 0 0 0 1.2em; color: var(--gray); }
+.skill-steps ul { margin: 8px 0 0; padding: 0; color: var(--gray); }
 .skill-steps li + li { margin-top: 6px; }
 .qa details { border-top: 1px solid var(--line-soft); }
 .qa details:first-child { border-top: 0; }

@@ -71,6 +71,7 @@ test('the job-search-loop skill is in the repo and in the public folder', () => 
   assert.equal(served, repo);
   assert.match(repo, /^---\nname: job-search-loop\n/);
   assert.match(repo, /Never apply for jobs/);
+  assert.match(repo, /Step 4b/);
 });
 
 test('links in config.js are empty or https, and match a platform', () => {
