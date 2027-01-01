@@ -65,6 +65,14 @@ test('weekly.json is empty or has the three parts', () => {
   }
 });
 
+test('the job-search-loop skill is in the repo and in the public folder', () => {
+  const repo = readFileSync(new URL('../skills/job-search-loop/SKILL.md', import.meta.url), 'utf8');
+  const served = readFileSync(new URL('../public/skills/job-search-loop/SKILL.md', import.meta.url), 'utf8');
+  assert.equal(served, repo);
+  assert.match(repo, /^---\nname: job-search-loop\n/);
+  assert.match(repo, /Never apply for jobs/);
+});
+
 test('links in config.js are empty or https, and match a platform', () => {
   assert.deepEqual(Object.keys(config.referrals).sort(), training.map((p) => p.id).sort());
   for (const url of [config.telegramUrl, config.emailFormUrl, config.pilotFormUrl, config.ownerXUrl, config.pilotHref, ...Object.values(config.referrals)]) assert.match(url, /^$|^https:\/\/./);

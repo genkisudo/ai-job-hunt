@@ -28,6 +28,10 @@ Leave a field empty when you do not know. Do not add pay or stage unless a publi
 
 Founder finds are the main feed. Open roles stay in the file so that list can still be filled, and they appear lower on the page as compact rows. A section with no finds is hidden. The page shows the `updated` date.
 
+## Agent skill
+
+The reusable job-search loop lives at `skills/job-search-loop/SKILL.md`. The site also serves a copy at `/skills/job-search-loop/SKILL.md` (under the GitHub Pages base path). Any agent can run it. It never applies for jobs.
+
 ## Pilot form
 
 Set `pilotFormUrl` in `src/config.js` to the short application form (X handle, role, top 2–3 skills, job/contract/gig). While it is empty, **Apply for a free pilot call** opens `https://x.com/genki_sudo132`.
