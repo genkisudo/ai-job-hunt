@@ -2,15 +2,53 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { covered, NO_FILTER, postTime, problems, rank, ROLES } from '../src/lib/feed.js';
+import { fromExport, loadFeed } from '../src/lib/finds.js';
 import * as config from '../src/config.js';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url)));
-const feed = load('matches'), skills = load('skills'), training = load('training'), weekly = load('weekly');
+const cardsNamed = (finds, company) => finds.some((f) => f.company === company);
+const feed = load('matches'), exported = load('finds'), skills = load('skills'), training = load('training'), weekly = load('weekly');
 
 test('every find in matches.json can be shown', () => {
   const names = Object.values(skills).flat();
   for (const f of feed.finds) assert.deepEqual(problems(f, names), [], f.id);
   assert.equal(new Set(feed.finds.map((f) => f.id)).size, feed.finds.length);
+});
+
+test('finds.json has the real open roles and founders, with no guessed pay or stage', () => {
+  assert.equal(exported.open_roles.length, 8);
+  assert.equal(exported.founders.length, 8);
+  assert.equal(exported.updated, '2027-01-01');
+  const cards = fromExport(exported).finds;
+  assert.equal(cards.length, 16);
+  assert.equal(new Set(cards.map((f) => f.id)).size, 16);
+  for (const row of exported.open_roles) {
+    for (const key of ['company', 'role', 'sector', 'work', 'location', 'link', 'signal', 'project', 'topic', 'found']) assert.ok(row[key], `${row.company} ${key}`);
+    assert.ok(Array.isArray(row.skills) && row.skills.length, row.company);
+    assert.equal(row.pay, undefined);
+    assert.equal(row.stage, undefined);
+  }
+  for (const row of exported.founders) {
+    for (const key of ['company', 'sector', 'signal', 'project', 'topic', 'found']) assert.ok(row[key], `${row.company} ${key}`);
+    assert.ok(row.x_post || row.handle, `${row.company} needs a source or handle`);
+    assert.equal(row.pay, undefined);
+    assert.equal(row.stage, undefined);
+  }
+  const dune = cards.find((f) => f.id === 'dune');
+  assert.equal(dune.company, 'Dune');
+  assert.equal(dune.topic, 'What do bank and fund customers ask Dune for first?');
+  assert.equal(dune.link, exported.open_roles[0].link);
+  const lyd = cards.find((f) => f.company === 'Lyd Markets');
+  assert.equal(lyd.handle, '');
+  assert.match(lyd.x_post, /^https:\/\/dealroom\.co\//);
+});
+
+test('an empty matches.json falls back to finds.json, and a later sync can replace it', () => {
+  const fallback = loadFeed({ updated: null, finds: [] }, exported);
+  assert.equal(fallback.finds.length, 16);
+  assert.ok(cardsNamed(fallback.finds, 'Agency') && cardsNamed(fallback.finds, 'Supertake') && cardsNamed(fallback.finds, 'Concept') && cardsNamed(fallback.finds, 'Commtrac'));
+  const synced = loadFeed({ updated: '2027-01-02', finds: [{ id: 'tickreef', section: 'founders', kind: 'Not hiring yet', title: 'A find', firm: 'TickReef', x_handle: 'TickReef', posted_at: '2027-01-02', sectors: ['Crypto'], roles: ['Data'], skills: ['SQL'], signal: 'Launched.', people: [] }] }, exported);
+  assert.deepEqual(synced.finds.map((f) => f.id), ['tickreef']);
 });
 
 test('skills are grouped by role and listed once', () => {
@@ -29,7 +67,9 @@ test('weekly.json is empty or has the three parts', () => {
 
 test('links in config.js are empty or https, and match a platform', () => {
   assert.deepEqual(Object.keys(config.referrals).sort(), training.map((p) => p.id).sort());
-  for (const url of [config.telegramUrl, config.emailFormUrl, ...Object.values(config.referrals)]) assert.match(url, /^$|^https:\/\/./);
+  for (const url of [config.telegramUrl, config.emailFormUrl, config.pilotFormUrl, config.ownerXUrl, config.pilotHref, ...Object.values(config.referrals)]) assert.match(url, /^$|^https:\/\/./);
+  assert.equal(config.ownerXUrl, 'https://x.com/genki_sudo132');
+  assert.equal(config.pilotHref, config.pilotFormUrl || config.ownerXUrl);
 });
 
 test('ranking: newest first, then by the filter', () => {

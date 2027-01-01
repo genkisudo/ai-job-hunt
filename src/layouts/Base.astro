@@ -2,10 +2,10 @@
 import '../styles/global.css';
 import Logo from '../components/Logo.astro';
 import { to } from '../lib/site.js';
-import { emailFormUrl } from '../config.js';
+import { emailFormUrl, pilotHref } from '../config.js';
 const { title, desc, ld, noindex = false } = Astro.props;
 const url = Astro.site && new URL(Astro.url.pathname, Astro.site).href;
-const nav = [['Open roles', '/#roles'], ['Founders', '/#founders'], ['AI training', '/#training'], ['Questions', '/#questions']];
+const nav = [['Founders', '/#founders'], ['What you get', '/#offer'], ['Pilot', '/#pilot'], ['Questions', '/#questions']];
 const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filter(Boolean).join(' ');
 ---
 <!doctype html>
@@ -34,7 +34,7 @@ const formAction = ["'self'", emailFormUrl && new URL(emailFormUrl).origin].filt
     <nav aria-label="Main">
       {nav.map(([t, p]) => <a href={to(p)}>{t}</a>)}
     </nav>
-    <a class="btn btn-2 login" href={to('/#alerts')}>Get alerts</a>
+    <a class="btn btn-2 login" href={pilotHref} target="_blank" rel="noopener">Apply for a free pilot call</a>
   </div>
 </header>
 <main>

@@ -1,0 +1,288 @@
+{
+  "note": "Real finds exported from the HR bot's Attio tracker on 2027-01-01. Public information only. Open-role status as checked on 2027-01-01; stage and size only where a public source states them. Founder finds are the main feed; open roles are a small secondary list.",
+  "updated": "2027-01-01",
+  "open_roles": [
+    {
+      "company": "Dune",
+      "role": "Solutions Engineer (Europe or US East, remote)",
+      "sector": "Crypto data",
+      "work": "Full-time",
+      "location": "Remote, Europe OK",
+      "link": "https://jobs.ashbyhq.com/dune/bdbaa819-db6e-46d7-9aab-cb2c824dacb5",
+      "x_post": "https://x.com/kdotkrisp/status/2135391786914689454",
+      "people": [
+        {
+          "handle": "@kdotkrisp",
+          "why": "posted the role"
+        }
+      ],
+      "signal": "Onchain data platform selling to banks, funds and protocols; team of about 50.",
+      "project": "A Dune dashboard answering one question a bank would ask, e.g. 7-day USDT vs USDC supply change by chain.",
+      "topic": "What do bank and fund customers ask Dune for first?",
+      "skills": [
+        "SQL",
+        "Dune",
+        "onchain data",
+        "customer-facing analytics"
+      ],
+      "found": "2026-12-28"
+    },
+    {
+      "company": "Token Terminal",
+      "role": "Onchain Analytics Engineer",
+      "sector": "Crypto data",
+      "work": "Full-time",
+      "location": "Remote, EU time zone",
+      "link": "https://tokenterminal.com/careers/onchain-analytics-engineer",
+      "x_post": "",
+      "people": [
+        {
+          "handle": "@tokenterminal",
+          "why": "company account"
+        }
+      ],
+      "signal": "Standardized onchain financial metrics; role owns dbt models from decoded events to revenue metrics.",
+      "project": "Compare Token Terminal's and DefiLlama's revenue numbers for 3 protocols and explain the gaps.",
+      "topic": "How do you keep revenue definitions comparable across protocols?",
+      "skills": [
+        "dbt",
+        "SQL",
+        "onchain data",
+        "metric definitions"
+      ],
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Bleap",
+      "role": "Operations Manager",
+      "sector": "Crypto fintech",
+      "work": "Full-time",
+      "location": "Remote",
+      "link": "https://bleap.finance/about/careers/operations-manager",
+      "x_post": "https://x.com/JoaoAlvesDotETH/status/2135384934953218385",
+      "people": [
+        {
+          "handle": "@JoaoAlvesDotETH",
+          "why": "co-founder and CEO, ex-Revolut"
+        },
+        {
+          "handle": "@BleapApp",
+          "why": "company account"
+        }
+      ],
+      "signal": "MiCA-authorised self-custodial account with card and stablecoins; ex-Revolut founders; seed-stage team.",
+      "project": "A Dune view of Bleap's onchain flows plus a mock funnel from signup to first card payment.",
+      "topic": "How does ops reconcile the card ledger with onchain balances as volume grows?",
+      "skills": [
+        "SQL",
+        "root-cause analysis",
+        "payments ops",
+        "reconciliation"
+      ],
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Predict Fun",
+      "role": "Markets Operator; AI Operator",
+      "sector": "Prediction markets",
+      "work": "Full-time",
+      "location": "Remote (location not stated)",
+      "link": "https://docs.predict.fun/hiring/join-the-team",
+      "x_post": "",
+      "people": [
+        {
+          "handle": "@predictdotfun",
+          "why": "company account"
+        }
+      ],
+      "signal": "Prediction market on BNB Chain; about $2.85M revenue in the last 30 days per DefiLlama (as of 2026-12-31).",
+      "project": "A breakdown of Predict Fun's own fees and revenue from public DefiLlama data.",
+      "topic": "Which market types bring most of the volume, and why?",
+      "skills": [
+        "market ops",
+        "prediction markets",
+        "SQL",
+        "AI workflows"
+      ],
+      "found": "2026-12-31"
+    },
+    {
+      "company": "Finom",
+      "role": "Lead Analytics Engineer, Finance Data",
+      "sector": "Fintech",
+      "work": "Full-time",
+      "location": "Remote from Spain",
+      "link": "https://job-boards.eu.greenhouse.io/finom/jobs/5041560101",
+      "x_post": "",
+      "people": [],
+      "signal": "European business banking; analytics engineering for finance data and payment operations.",
+      "project": "A small dbt model that reconciles a sample payments ledger against bank statements and flags mismatches.",
+      "topic": "Where do finance-data reconciliations break most often for a neobank?",
+      "skills": [
+        "dbt",
+        "SQL",
+        "finance data",
+        "reconciliation"
+      ],
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Keyrock",
+      "role": "Senior Data Engineer",
+      "sector": "Crypto trading",
+      "work": "Full-time",
+      "location": "Remote in the EU, including Spain",
+      "link": "https://jobs.ashbyhq.com/Keyrock/d21747c4-510c-4fd4-ade3-0c9cc1304e53",
+      "x_post": "",
+      "people": [],
+      "signal": "Crypto market maker building a central data platform for trading and research data.",
+      "project": "A small pipeline that lands public exchange order-book snapshots and computes spread and depth metrics.",
+      "topic": "What does a central data platform need first at a market maker?",
+      "skills": [
+        "data engineering",
+        "Python",
+        "market data",
+        "pipelines"
+      ],
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Rain",
+      "role": "Strategy and Operations, Europe; Data Engineer",
+      "sector": "Stablecoin payments",
+      "work": "Full-time",
+      "location": "Madrid / remote",
+      "link": "https://jobs.ashbyhq.com/rain/31fa8a2c-cd3b-44d1-adff-327ac7362d13",
+      "x_post": "",
+      "people": [],
+      "signal": "Stablecoin card issuing; data roles own pipelines across card and onchain transactions. Later stage (Series C).",
+      "project": "Map how card settlement and onchain stablecoin flows could be matched, using public docs.",
+      "topic": "How do you match card settlements to onchain stablecoin movements?",
+      "skills": [
+        "payments",
+        "stablecoins",
+        "data pipelines",
+        "ops"
+      ],
+      "found": "2027-01-01"
+    },
+    {
+      "company": "BVNK",
+      "role": "Solutions Engineer, EMEA",
+      "sector": "Stablecoin payments",
+      "work": "Full-time",
+      "location": "London or Spain",
+      "link": "https://job-boards.eu.greenhouse.io/bvnk/jobs/5013831101",
+      "x_post": "",
+      "people": [],
+      "signal": "Stablecoin payments stack; reconciliation and payment-ops roles across Europe. Now part of Mastercard.",
+      "project": "A one-page guide comparing stablecoin payout rails for a European merchant.",
+      "topic": "What do merchants get stuck on when they first accept stablecoins?",
+      "skills": [
+        "solutions engineering",
+        "payments",
+        "stablecoins",
+        "APIs"
+      ],
+      "found": "2027-01-01"
+    }
+  ],
+  "founders": [
+    {
+      "company": "Stealth consumer fintech",
+      "founder": "Justin Gainsley",
+      "handle": "@GainsleyJustin",
+      "background": "Led consumer payments at Coinbase and built Coinbase Payments",
+      "sector": "Fintech",
+      "x_post": "https://x.com/GainsleyJustin/status/2128171021958107563",
+      "signal": "Left Coinbase on 2026-12-02 to start a consumer fintech company; no product or hiring announced yet.",
+      "project": "A Dune dashboard of x402 and Coinbase payment activity.",
+      "topic": "What consumer payment problem is still unsolved onchain?",
+      "found": "2027-01-01"
+    },
+    {
+      "company": "functionSPACE",
+      "founder": "Igor Sonkin",
+      "handle": "@justigor",
+      "background": "Founder",
+      "sector": "Prediction markets",
+      "x_post": "https://x.com/justigor/status/2135238966526005587",
+      "signal": "Opened a beta after a $1.7M pre-seed; prediction markets on a whole price curve instead of yes/no bins.",
+      "project": "Turn one Polymarket or Kalshi range market into a single probability curve and show how liquidity is split across bins.",
+      "topic": "How does one continuous curve change liquidity compared with range buckets?",
+      "found": "2026-12-28"
+    },
+    {
+      "company": "Lyd Markets",
+      "founder": "",
+      "handle": "",
+      "background": "",
+      "sector": "Prediction markets",
+      "x_post": "https://dealroom.co/news/173027-sweden-s-lyd-markets-raises-695k-to-build-a-regulated-poly",
+      "signal": "Raised a SEK 7M seed (Nov 2026) to build a regulated European prediction market; early team.",
+      "project": "Map which European rules shape what a regulated prediction market can list.",
+      "topic": "Which market types can a regulated EU venue offer first?",
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Proper Motion",
+      "founder": "Rafit Jamil",
+      "handle": "@RafitJamil",
+      "background": "Ex-OpenAI",
+      "sector": "AI",
+      "x_post": "https://x.com/RafitJamil/status/2135833746142081267",
+      "signal": "Invited people working on simulation and RL environments to reach out (2026-12-23).",
+      "project": "A small reproduction of their public privacy or de-identification benchmark.",
+      "topic": "What makes a simulation environment useful for evaluation?",
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Agency",
+      "founder": "erik",
+      "handle": "@programmer",
+      "background": "Former head of engineering at Coinbase Developer Platform; created x402",
+      "sector": "AI agents / crypto payments",
+      "x_post": "https://x.com/programmer/status/2133619162694160762",
+      "signal": "Just launched; no job posting yet.",
+      "project": "Build and publish a small open agent on Agency.",
+      "topic": "What do agents still need before they can pay each other reliably?",
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Supertake",
+      "founder": "Lincoln Murr, John Peterson, Michael Mignano",
+      "handle": "@MurrLincoln",
+      "background": "Ex-Coinbase founders; Michael Mignano co-founded Anchor (acquired by Spotify)",
+      "sector": "Fintech / AI",
+      "x_post": "",
+      "signal": "$20M seed on 2026-11-30; building the founding team.",
+      "project": "Turn 3 public investment takes into sample portfolios and backtest them against the S&P 500.",
+      "topic": "How do you check an AI-built portfolio matches the user's stated view?",
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Concept",
+      "founder": "TK Kong, Phil Chen",
+      "handle": "@tkkong",
+      "background": "TK Kong founded Venue (acquired by Ramp) and started Ramp Labs; Phil Chen is ex-OpenAI, DeepMind and Scale AI",
+      "sector": "AI",
+      "x_post": "",
+      "signal": "$18M seed led by a16z; early team.",
+      "project": "A small evaluation of how company-aligned agents behave.",
+      "topic": "How do you measure whether an agent acts in the company's interest?",
+      "found": "2027-01-01"
+    },
+    {
+      "company": "Commtrac",
+      "founder": "Samuel Katallah",
+      "handle": "@samuel_katallah",
+      "background": "Founder",
+      "sector": "Fintech infrastructure",
+      "x_post": "https://x.com/samuel_katallah/status/2136386307681333738",
+      "signal": "Banking and settlement infrastructure; says they're hiring and 'drowning in clients', but no posting found.",
+      "project": "A tiny model that matches payments across 3 parties and flags mismatches.",
+      "topic": "What breaks first in settlement as client volume grows?",
+      "found": "2026-12-28"
+    }
+  ]
+}

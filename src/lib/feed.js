@@ -5,7 +5,7 @@ export const KINDS = ['Full-time', 'Contract', 'Part-time', 'Not hiring yet'];
 /** Days that a find stays on the site after its post. */
 export const MAX_AGE = { roles: 30, founders: 60 };
 /** Anchors of the page. A find cannot use them as its id. */
-export const RESERVED = ['top', 'finds', 'roles', 'founders', 'week', 'alerts', 'training', 'questions'];
+export const RESERVED = ['top', 'finds', 'roles', 'founders', 'week', 'alerts', 'training', 'questions', 'offer', 'pilot'];
 
 const DAY = 86400000;
 export const HANDLE = /^[A-Za-z0-9_]{1,15}$/;
@@ -40,7 +40,10 @@ export function problems(find, skillNames) {
 
 export const NO_FILTER = { roles: [], sectors: [], kinds: [], skills: [] };
 export const isFiltered = (f) => Object.values(f).some((v) => v.length);
-export const covered = (find, skills) => find.skills.filter((s) => skills.includes(s)).length;
+export const covered = (find, skills) => {
+  const want = skills.map((s) => s.toLowerCase());
+  return find.skills.filter((s) => want.includes(s.toLowerCase())).length;
+};
 const share = (find, skills) => (find.skills.length ? covered(find, skills) / find.skills.length : 0);
 const newest = (a, b) => b.posted_at.localeCompare(a.posted_at) || a.id.localeCompare(b.id);
 

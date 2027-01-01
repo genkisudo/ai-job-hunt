@@ -1,16 +1,36 @@
 # Fairlead
 
-[genkisudo.github.io/ai-job-hunt](https://genkisudo.github.io/ai-job-hunt/) shows early-stage crypto, fintech and AI startups found on X: what they do, who to talk to and what to ask about.
+[genkisudo.github.io/ai-job-hunt](https://genkisudo.github.io/ai-job-hunt/) helps data, ops and analyst people get in early at crypto, prediction-market, fintech and AI startups, before a role is posted. The main feed is founders and early-stage startups. Open roles are a small secondary list.
 
-**For visitors** it is a free, open page. No account, no key, no Attio. Filters and saved finds stay in the visitor's browser.
+**For visitors** it is a free, open page. No account, no key, no Attio. Filters and saved finds stay in the visitor's browser. The main call to action is a free 1:1 pilot call.
 
 **For the owner** it is the public side of a research bot:
 
 ```
-X posts -> HR bot (a Grok bot) -> your Attio -> daily sync -> this site -> everyone
+X posts and public job pages -> HR bot (a Grok bot) -> your Attio -> daily sync -> this site -> everyone
 ```
 
-The bot writes to a private Attio workspace. Once a day a GitHub Action copies the entries marked for publishing, and only their public fields. The Attio key is a GitHub secret: it is never in the code, the site or a visitor's browser.
+Until the Attio sync has published finds, the site reads `src/data/finds.json`. When `src/data/matches.json` has finds, those take over, so a later sync can overwrite the feed without a site rewrite.
+
+## The feed file
+
+`src/data/finds.json` is the public export of the tracker. It holds only public information.
+
+```json
+{
+  "updated": "2027-01-01",
+  "open_roles": [{ "company": "", "role": "", "sector": "", "work": "", "location": "", "link": "", "x_post": "", "people": [{ "handle": "", "why": "" }], "signal": "", "project": "", "topic": "", "skills": [], "found": "" }],
+  "founders": [{ "company": "", "founder": "", "handle": "", "background": "", "sector": "", "x_post": "", "signal": "", "project": "", "topic": "", "found": "" }]
+}
+```
+
+Leave a field empty when you do not know. Do not add pay or stage unless a public source states it. `topic` is one conversation subject, labelled "Ask them about" on the page. It is never a drafted message.
+
+Founder finds are the main feed. Open roles stay in the file so that list can still be filled, and they appear lower on the page as compact rows. A section with no finds is hidden. The page shows the `updated` date.
+
+## Pilot form
+
+Set `pilotFormUrl` in `src/config.js` to the short application form (X handle, role, top 2–3 skills, job/contract/gig). While it is empty, **Apply for a free pilot call** opens `https://x.com/genki_sudo132`.
 
 ## Run your own copy
 
@@ -20,9 +40,9 @@ You need a GitHub account, an [Attio](https://attio.com) workspace and a bot tha
 2. **Turn on the site.** **Settings → Pages → Source → GitHub Actions**, then **Actions → Site → Run workflow**. The address appears in the run.
 3. **Set up Attio** (next section).
 4. **Tell your bot** what to write (the section after it).
-5. **Make it yours.** Change the links in `src/config.js`, above all `contactUrl`, and the texts in `src/pages/`.
+5. **Make it yours.** Change the links in `src/config.js`, above all `pilotFormUrl` and `contactUrl`, and the texts in `src/pages/`.
 
-No Attio? The site also works if you edit `src/data/matches.json` by hand. `npm test` tells you what is wrong with an entry. Do not set the key then, because a sync would replace your edits.
+No Attio? Edit `src/data/finds.json` by hand and leave `src/data/matches.json` as `{ "updated": null, "finds": [] }`. Do not set the key then, because a sync would replace the published feed.
 
 ## Connect Attio
 
@@ -105,7 +125,9 @@ The last line is a choice. If the bot ticks `publish` itself, whatever it writes
 
 | What | File |
 | --- | --- |
-| Telegram, email and referral links, contact link | `src/config.js` |
+| Pilot form, Telegram, email and referral links, contact link | `src/config.js` |
+| Public finds export | `src/data/finds.json` |
+| Attio sync output, used when it has finds | `src/data/matches.json` |
 | Weekly section: learn, meet, build. Hidden while the file is `{}` | `src/data/weekly.json` |
 | Skills in the filter | `src/data/skills.json` |
 | AI training platforms | `src/data/training.json` |
@@ -123,7 +145,7 @@ The last line is a choice. If the bot ticks `publish` itself, whatever it writes
 }
 ```
 
-An empty link in `src/config.js` switches its button off, or for a training platform opens the ordinary site without a referral label. Alerts are one digest for everyone; the site only collects sign-ups, and sending the digest is up to your bot or email service. Link to a card as `/#<id>`, with the `id` from `matches.json`.
+An empty link in `src/config.js` switches its button off, or for a training platform opens the ordinary site without a referral label. Alerts are one digest for everyone; the site only collects sign-ups, and sending the digest is up to your bot or email service. Link to a card as `/#<id>`, with the `id` from the find (`dune`, `token-terminal`, and so on).
 
 ## On your computer
 

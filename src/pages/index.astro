@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Filter from '../components/Filter.astro';
 import FindList from '../components/FindList.astro';
+import RoleRows from '../components/RoleRows.astro';
 import Weekly from '../components/Weekly.astro';
 import Alerts from '../components/Alerts.astro';
 import Training from '../components/Training.astro';
@@ -11,54 +12,95 @@ import Chevron from '../components/Chevron.astro';
 import faq from '../data/faq.json';
 import { current, updated } from '../lib/site.js';
 import { day } from '../lib/feed.js';
+import { ownerXUrl, pilotFormUrl, pilotHref } from '../config.js';
 
 const finds = current(new Date().toISOString().slice(0, 10)), of = (section) => finds.filter((f) => f.section === section);
+const founders = of('founders'), roles = of('roles');
 const ld = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+const offer = [
+  ['A living target list', 'Early-stage startups and founders who just left a top company, even when no role is posted yet.'],
+  ['A skill-gap map', 'The skills those teams will need, next to the ones you already have.'],
+  ['2-hour proof-of-work projects', 'A short project on their real product, so you can show the work before a job exists.'],
+  ['A conversation topic for each find', 'One curious thing to ask them about. Fairlead does not draft DMs.'],
+  ['Interview stories', 'Stories you can tell from the work you have already done.'],
+  ['An X personal-brand plan', 'Bio, pinned post, a 4-week content calendar and drafted posts. X is the main channel.'],
+];
 ---
-<Base title="Fairlead: the right people at early startups, on X" desc="Early-stage crypto, fintech and AI startups found on X, with company research, people to follow and what to ask them. Free, no account." ld={ld}>
+<Base title="Fairlead: get in early at startups, before the role is posted" desc="Spot fresh crypto, prediction-market, fintech and AI startups and founders who just left top companies. Research them, do a 2-hour proof-of-work project, and start a curious conversation before the job exists." ld={ld}>
 <div class="wrap">
   <section class="hero">
     <div>
-      <h1 class="h1">Know who to talk to at early startups</h1>
-      <p class="lead">Fairlead finds crypto, fintech and AI startups on X, researches each one, and shows you who to follow and what to ask about. Free, no account.</p>
+      <h1 class="h1">Get in before the role is posted</h1>
+      <p class="lead">Fairlead is for data, ops and analyst people targeting crypto, prediction-market, fintech and AI startups. It spots fresh startups and founders who just left top companies, helps you research them, gives you a 2-hour proof-of-work project on their real product, and a curious conversation to start before the job exists.</p>
       <div class="btns">
-        <a class="btn btn-1" href="#finds">See this week's finds</a>
-        <a class="btn btn-text" href="#alerts">Get alerts</a>
+        <a class="btn btn-1" href={pilotHref} target="_blank" rel="noopener">Apply for a free pilot call</a>
+        <a class="btn btn-text" href="#founders">See founders who may hire soon</a>
       </div>
+      {!pilotFormUrl && <p class="small gray under">The application form is not open yet. This button opens <a href={ownerXUrl} target="_blank" rel="noopener">@{ownerXUrl.replace('https://x.com/', '')}</a> on X.</p>}
     </div>
     <div class="stage">
       <Ropes />
       <div class="match">
-        <h2 class="h2">In every find</h2>
+        <h2 class="h2">On every founder find</h2>
         <dl class="facts">
-          <div><dt>The source</dt><dd>A real X post</dd></div>
-          <div><dt>The company</dt><dd>Short research</dd></div>
-          <div><dt>The people</dt><dd>Who and why</dd></div>
+          <div><dt>The background</dt><dd>Where they just came from</dd></div>
+          <div><dt>The signal</dt><dd>Left, raised, or launched</dd></div>
           <div><dt>To show your skills</dt><dd>A 2-hour project</dd></div>
-          <div><dt>To start talking</dt><dd>One thing to ask</dd></div>
+          <div><dt>To start talking</dt><dd>Ask them about</dd></div>
         </dl>
       </div>
     </div>
   </section>
 
-  <section class="sec" id="finds">
-    <div class="sec-side"><h2 class="h2">This week's finds</h2><p>Filter them to your background, or skip this and see everything.{updated && ` Updated ${day(updated)}.`}</p></div>
-    <div class="sec-main"><Filter /></div>
-  </section>
-  <FindList section="roles" title="Open roles and gigs" text="Full-time, contract and part-time work, posted by a founder, a hiring lead or the startup itself." finds={of('roles')} />
-  <FindList section="founders" title="Founders who may hire soon" text="People who left a top company to build, work in stealth, or just launched or raised money." finds={of('founders')} />
+  {founders.length > 0 && (
+    <section class="sec" id="finds">
+      <div class="sec-side"><h2 class="h2">This week's finds</h2><p>Early-stage startups and founders, from the owner's tracker. Filter them to your background, or skip this and see everything.{updated && ` Updated ${day(updated)}.`}</p></div>
+      <div class="sec-main"><Filter /></div>
+    </section>
+  )}
+  <FindList section="founders" title="Founders who may hire soon" text="Early-stage startups and people who left a top company to build, work in stealth, or just launched or raised money. No opening required." finds={founders} />
+
+  <Section id="offer" title="What you get" text="A way to get in early, built around proof of work on real companies.">
+    <div class="cards">
+      {offer.map(([title, text]) => (
+        <article class="card">
+          <h3 class="h2">{title}</h3>
+          <p class="small">{text}</p>
+        </article>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="pilot" title="Pilot" text="3–5 free 1:1 pilot calls now.">
+    <div class="cards cards-2">
+      <article class="card">
+        <h3 class="h2">Use the Grok Bot template</h3>
+        <p class="small">Get the shared Fairlead template and run the search yourself. You need your own Grok Bot subscription.</p>
+      </article>
+      <article class="card">
+        <h3 class="h2">Have it run for you</h3>
+        <p class="small">If you do not have a Grok Bot subscription, the owner runs the search and hands over the outputs.</p>
+      </article>
+    </div>
+    <div class="btns under">
+      <a class="btn btn-1" href={pilotHref} target="_blank" rel="noopener">Apply for a free pilot call</a>
+      <a class="btn btn-text" href="#alerts">Get alerts</a>
+    </div>
+  </Section>
+
   <Weekly />
 
   <Section id="alerts" title="Alerts" text="New finds on Telegram or by email, so you don't have to watch X all day.">
     <Alerts />
   </Section>
-  <Section id="training" title="AI training jobs" text="Paid work that teaches AI models what you know. Useful income while you look.">
-    <Training />
-  </Section>
+  <RoleRows finds={roles} />
   <Section id="questions" title="Questions">
     <div class="qa">
       {faq.map(({ q, a }) => <details><summary>{q}<Chevron /></summary><p>{a}</p></details>)}
     </div>
+  </Section>
+  <Section id="training" title="AI training jobs" text="A side resource: paid work that teaches AI models what you know, while you look.">
+    <Training />
   </Section>
 </div>
 </Base>

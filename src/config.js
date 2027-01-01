@@ -3,6 +3,12 @@
 // Where people ask to change or remove a card about them.
 export const contactUrl = 'https://github.com/genkisudo/ai-job-hunt/issues';
 
+// PILOT. The short application form: X handle, role, top 2–3 skills, job/contract/gig.
+// While this is empty, "Apply for a free pilot call" opens the owner's X profile instead.
+export const ownerXUrl = 'https://x.com/genki_sudo132';
+export const pilotFormUrl = '';
+export const pilotHref = pilotFormUrl || ownerXUrl;
+
 // ALERTS. While a value is empty, its control on the page is switched off and says so.
 // Telegram: the address of the bot, for example https://t.me/your_bot
 export const telegramUrl = '';

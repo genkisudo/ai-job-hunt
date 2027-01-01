@@ -1,0 +1,25 @@
+---
+import { xUrl } from '../lib/feed.js';
+const { finds } = Astro.props;
+---
+{finds.length > 0 && (
+  <section class="sec" id="roles" data-section="roles">
+    <div class="sec-side">
+      <h2 class="h2" tabindex="-1">Open roles and gigs</h2>
+      <p>A short secondary list. Fairlead is for getting in before a role is posted.</p>
+    </div>
+    <div class="sec-main">
+      <ul class="role-rows">
+        {finds.map((f) => (
+          <li id={f.id}>
+            {f.link || f.x_post ? <a href={f.link || f.x_post} target="_blank" rel="noopener">{f.company}</a> : <span>{f.company}</span>}
+            <span>{f.role}</span>
+            <span class="gray">{[f.location, f.work].filter(Boolean).join(' · ')}</span>
+            {f.handle && <a href={xUrl(f.handle)} target="_blank" rel="noopener">@{f.handle}</a>}
+          </li>
+        ))}
+      </ul>
+      <p class="empty" data-empty hidden>Nothing here matches your filter.</p>
+    </div>
+  </section>
+)}
