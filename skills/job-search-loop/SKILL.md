@@ -1,6 +1,6 @@
 ---
 name: job-search-loop
-description: X-first job search for crypto, fintech and AI startups. Use when someone wants a job, contract or gig at an early-stage startup and wants to get in before the role is posted. Runs a 5-step loop: narrow segment, profile audit and content plan, long list of 100-200 companies, cut to a shortlist (cold email founders where there's no referral), then learn, build proof-of-work projects and repeat. Never applies for jobs.
+description: X-first job search for crypto, fintech and AI startups. Use when someone wants a job, contract or gig at an early-stage startup and wants to get in before the role is posted. Runs a 5-step loop: narrow segment, profile audit and content plan, long list of 100-200 companies, cut to a shortlist (cold email founders, with a short tailored video, where there's no referral), then learn, build proof-of-work projects and repeat. Never applies for jobs.
 ---
 
 # Job Search Loop (get in before the role is posted)
@@ -62,6 +62,19 @@ About 3 posts and 10 thoughtful replies a week on X, plus 1 LinkedIn post a week
 - Per company: name, website, X handle, segment, the problem signal (with a source link), HQ and remote policy, stage and size if known, founder background, and any open relevant role with its link.
 - Keep it as a living file or tracker and refresh it weekly.
 
+### Scout founders who just left top companies
+Source: Nader Dabit (https://x.com/dabit3/status/2131536704658165814 and his follow-up https://x.com/dabit3/status/2131537946688078227).
+- Find exceptional people who are quitting hyper-growth or very successful companies to start their own company, and try to work for them. Leaving before vesting ends is a strong conviction signal.
+- Why it works:
+  - They have likely found an early, unique insight.
+  - They are more likely to succeed than average founders.
+  - It's much easier to get noticed at a company nobody knows yet than at a "hot" one with millions of applicants.
+  - There's real (risky) equity upside.
+- Referral requests at hot companies are swamped. For someone without a famous track record yet, an early-stage company can be a career catapult.
+- How to find them on X: search for departure posts ("just left", "last day at", "leaving [company] to build", "starting something new", "stealth") from people at top companies in the user's segments, plus bios that change to "building something new" or "stealth". Record the exit date and a link to the post.
+- Look beyond pure tech too: founders who know a traditional industry (finance, payments, trading) deeply and use AI to change its economics.
+- This depends on the curiosity habit: be in the weeds, talk to people, ask questions, and post on X, so these founders meet the user before they hire.
+
 ## Step 4. Cut companies that don't have the problem
 - Remove companies that don't show the problem, lack traction, can't hire you in your location and setup, pay below your floor, or are far outside the target size. A recent raise can stand in for revenue.
 - Crypto stopping rule: down-rank if 30-day revenue is under about $100k or down more than 40% vs the prior 30 days, and there was no raise in the last 90 days. Log every cut with its reason.
@@ -79,6 +92,7 @@ Based on Ben Lang's "The guide to getting a job with cold email" (https://x.com/
   - Recipient, their role, and the address with its confidence.
   - Why now: the raise, launch or post, with a link.
   - Why they should care: 1–2 specific proof points from the user's work that match this company's problem, ideally the 2-hour proof-of-work project from step 5.
+  - A video outline (see below) for the top 3.
   - One clear ask, e.g. "Worth a 15-minute chat?" or one specific question.
 - **Format:** who you are, why you're reaching out, why they should care, then the ask.
 - **Checklist for the user's draft:**
@@ -87,6 +101,7 @@ Based on Ben Lang's "The guide to getting a job with cold email" (https://x.com/
   - Exactly one specific ask.
   - Specific, with examples, not vague.
   - Honest: no fake personalization or fake fandom. "Saw you just raised" is fine.
+- **Add a short tailored video** (from Nader Dabit, https://x.com/dabit3/status/2036461040842543615): record a short screen-recorded intro or pitch made for this one company, ideally walking through the 2-hour proof-of-work project on their own data. Send it with a short intro and a link to a 1-page resume to the person responsible for the role, by email or X DM. Do this only for roles the user can really do. It beats mass auto-applying, which this skill never does. The agent suggests a video outline per top company: the hook, what to show on screen, the proof point and the ask, at about 60–90 seconds. It writes a full script only when the user asks.
 - **Follow up once or twice** at most, a few days to a week apart, then stop.
 - **Volume:** plan for ~30 companies over time, since most won't reply for reasons outside the user's control (busy, not a priority, spam folder). Feed the results into the step 5 funnel rule.
 - **Tracking:** log the date sent, follow-ups and outcome in a separate applications sheet, and update the outcome in the target tracker.
